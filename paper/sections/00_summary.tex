@@ -1,0 +1,49 @@
+% ==================== ABSTRACT START ====================
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\centering\arraybackslash}Xr@{}}
+Problem Chosen & \contestname\ \contestyear & Team Number\\[3pt]
+\textbf{\problemchosen} & \textbf{Summary Sheet} & \textbf{\teamnumber}
+\end{tabularx}
+\end{center}
+
+\vspace{0.4em}
+\begin{center}
+{\LARGE\bfseries Delay-Aware Dual-Modal Fusion for\\[2pt]
+Converter Steelmaking\par}
+\vspace{0.15em}
+{\normalsize Continuous Reconstruction, Flow-Dependent Time Lag,\\
+and Cross-Heat Flue-Gas Prediction\par}
+\end{center}
+
+\vspace{0.2em}
+\begin{center}
+{\large\bfseries Abstract}
+\end{center}
+
+\begin{singlespace}
+\noindent
+Converter steelmaking relies on real-time flame spectra and delayed flue-gas analysis. We build a delay-aware dual-modal pipeline on ten heats with 2047 wavelengths and 0.5 s sampling.
+
+\medskip
+\noindent
+\textbf{For Problem 1}, we mark the saturation ceiling, remove isolated spikes with two-domain Hampel tests, repair them by cubic interpolation, and denoise with a $7\times5$ median pre-filter and a separable Savitzky--Golay filter; a tensor-product cubic spline then gives the continuous surface. Flagged samples occupy 0.25\%--1.89\% of each grid; the synthetic $F_1$ is 0.965 and the 100\%-spike recall is 0.987--1.000. Twenty repeated blocked hold-out draws give a cross-grid $R^2$ of 0.978--0.997 (median 0.993) and a per-wavelength temporal $R^2$ of 0.928--0.993 (median 0.977); cubic interpolation reduces the RMSE relative to linear interpolation by 34.9\%--51.5\% in every heat. Ten continuous 3-D surfaces are shown on a common scale.
+
+\medskip
+\noindent
+\textbf{For Problem 2}, monotone smoothing and robust differentiation recover lance flow and the six continuous curves. Cumulative emissions co-evolve strongly with cumulative oxygen ($r=0.996$ for CO$_2$, 0.972 for CO; slopes 3.15 and 6.44), although the regressions are not proportional. A windowed time-varying-gain regression gives 24.5 s for CO$_2$ and 20.0 s for CO and a negative fixed-effects slope, but a known-shift test shows that its absolute level is biased. A response-onset delay measured at 5\% of the final cumulative gas gives 42.0 s for CO$_2$ and 153.8 s for CO at normal flow, falling to 19.5 s and 72.0 s in the high-flow heat (a 54\% and 53\% reduction). A descriptive power law $\tau=Aq^{-\gamma}$ has $\gamma\approx-1.2$ ($R^2_{\log}=0.74$ and 0.63) but a wide bootstrap interval, because only one heat lies at the high-flow end.
+
+\medskip
+\noindent
+\textbf{For Problem 3}, delay-aligned spectral and oxygen features are evaluated by causal leave-one-heat-out validation; delay parameters, PCA and models are re-fitted in every fold. A 0.5 gradient-boosting plus 0.5 mean-profile model achieves $R^2=0.674$ (RMSE 2.227 m$^3$/s) for CO$_2$ and 0.849 (RMSE 6.020 m$^3$/s) for CO; pooled over all held-out points the scores are 0.720 and 0.864. All nine labelled heats are positive (worst 0.30 and 0.67), and integrated emission errors over the evaluated window are 6.12\% and 10.08\%. Removing spectra reduces the combined CO$_2$ score from 0.674 to 0.656 and CO from 0.849 to 0.839; a spectra-only model reaches 0.087/0.377, showing that oxygen supply dominates while spectra provide a consistent complement. An unlabeled forecast is given for the heat with missing gas data.
+
+\medskip
+\noindent
+\textbf{Keywords:} converter steelmaking; flame spectrum; flue-gas delay; cross-correlation; gradient boosting; leave-one-heat-out
+\end{singlespace}
+
+\vspace{0.2em}
+\noindent\aiassist{This abstract was drafted with AI assistance and verified by the team.}{1}
+% ==================== ABSTRACT END ====================
+
+\clearpage

@@ -1,0 +1,11 @@
+MD5 (Data/Attachment 1. Heat No. 6B03205.xlsb) = d2d548bd0e376393894e39bb248937ea
+MD5 (Data/Attachment 10. Heat No. 6C02108.xlsb) = 0cdf1cc0fa8073333baf6a75821875d7
+MD5 (Data/Attachment 2. Heat No. 6B03206.xlsb) = f910496139fa921030a57b3dc23d6324
+MD5 (Data/Attachment 3. Heat No. 6B03270.xlsb) = 3f71ea42002ae322bbdcfc24f98ad6c6
+MD5 (Data/Attachment 4. Heat No. 6B03271.xlsb) = ef8064541c7784469efd0a1c42670363
+MD5 (Data/Attachment 5. Heat No. 6C02057.xlsb) = 7732dde03a152bbb1d042e174897e16b
+MD5 (Data/Attachment 6. Heat No. 6C02058.xlsb) = 6d8af6f557825cd6259be29c2fdacfa8
+MD5 (Data/Attachment 7. Heat No. 6C02059.xlsb) = 34a3d25bcfac8bb8588401976722528c
+MD5 (Data/Attachment 8. Heat No. 6C02060.xlsb) = 73ef30c1bf2f2e9b21821ab113f75ca6
+MD5 (Data/Attachment 9. Heat No. 6C02107.xlsb) = b7620e2ac9337417c93ac2fd0564ccd9
+MD5 (2026 APMCM Problem B.pdf) = 830d9c23ed7da34314fb580e24a3cea6

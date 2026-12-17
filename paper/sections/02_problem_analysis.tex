@@ -1,0 +1,20 @@
+\section{Problem Restatement and Model Analysis}
+\label{sec:analysis}
+
+\subsection{Problem Restatement}
+\label{sec:restatement}
+
+\textbf{Problem 1.} The attachments contain discrete flame intensities $I(t_i,\lambda_j)$ on roughly $1400$ time points and 2047 wavelengths with a 0.5 s step. Some points are outliers. We must remove them, reconstruct a continuous spectral signal, and draw continuous 3-D spectral figures for all ten heats.
+
+\textbf{Problem 2.} The attachment contains cumulative oxygen consumption $V(t)$ (m$^3$) and instantaneous CO$_2$/CO volume flows (m$^3$/s) at the same 0.5 s step. We must clean and continuously reconstruct the series; plot oxygen-lance flow rate, cumulative oxygen, CO$_2$ and CO concentrations, and total CO$_2$/CO emissions; study how cumulative oxygen relates to the four gas quantities; and calculate the flue-gas time delay under different lance flow rates. The problem states that gas signals lag oxygen and that higher lance flow gives a smaller delay.
+
+\textbf{Problem 3.} Using the continuous spectra and delay results, we exploit the real-time/delayed complementarity, predict flue-gas information in real time from converter-mouth spectra, and validate on all ten attachments. Models trained from different attachments must be combined as a whole or by groups and must generalize across heats.
+
+\subsection{Model Analysis}
+\label{sec:model_analysis}
+
+The three problems form a chain. Problem 1 produces a cleaned continuous surface $\hat S(t,\lambda)$; Problem 2 produces continuous scalar signals $V(t)$, $q(t)$, $q_g(t)$ and the delay function $\tau(q)$; Problem 3 uses $\hat S$ and $\tau(q)$ to predict $q_g$ at a future measurement time.
+
+\textbf{Challenges.} (i) The spectral grid is large and contains both saturation and isolated spikes, so global thresholds either miss spikes or delete genuine emission lines. (ii) Cumulative oxygen is quantized and step-like; naive differentiation produces 0/9.4 m$^3$/s sawtooth artefacts. (iii) Flue-gas signals are smooth and strongly trended, so a raw cross-correlation is dominated by the slow process trend rather than by the transport/dynamics delay. (iv) Only nine heats carry usable gas labels, the wavelength grids differ between the 6B and 6C groups, and one heat has no gas record at all. (v) Heat 6C02057 is much shorter (387 s) and has a much higher lance flow (about 9.1 m$^3$/s) than the others, which makes it an extrapolation test.
+
+\textbf{Solution route.} We use a two-domain robust filter and cubic spline reconstruction for Problem 1; monotone smoothing, robust gas cleaning, and a time-varying-gain windowed regression for Problem 2; and band/PCA features, delay alignment, gradient boosting with a mean-profile prior, similarity-weighted per-heat models and LOHO validation for Problem 3. The overall flow is: parse attachments $\rightarrow$ clean (Q1/Q2) $\rightarrow$ continuous signals and delay $\rightarrow$ features and model combination $\rightarrow$ LOHO validation and sensitivity.

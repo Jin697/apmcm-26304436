@@ -1,0 +1,19 @@
+/Users/a/Desktop/B2/code/make_figures.py:58: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/B2/code/make_figures.py:305: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/B2/code/make_figures.py:84: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/B2/code/make_figures.py:107: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/B2/code/make_figures.py:165: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/B2/code/make_figures.py:196: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/B2/code/make_figures.py:224: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/B2/code/make_figures.py:256: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/B2/code/make_figures.py:274: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+figures done

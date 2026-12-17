@@ -1,0 +1,21 @@
+\section{Model Evaluation: Strengths and Weaknesses}
+\label{sec:sw}
+
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Physical and statistical separation.} The windowed delay model uses a time-varying gain to absorb the slow carbon-availability trend, so the lag is identified from fast lance-flow changes rather than from the common rising trend. The CO$_2$ binned medians decrease with flow, the fixed-effects slope is negative with a confidence interval excluding zero, and a separate response-onset delay confirms the shortening.
+  \item \textbf{Robust processing.} Saturation and isolated spikes are treated separately, and both the temporal and wavelength isolation conditions prevent genuine emission lines from being deleted. The median pre-filter removes the residual hot pixels and frame glitches that made the polynomial smoother undershoot. The detector is validated with known synthetic spikes, and the reconstruction with 20 repeated blocked hold-outs and interquartile ranges.
+  \item \textbf{Honest cross-heat validation.} All preprocessing, PCA, clustering, delay parameters and model fitting are repeated inside each LOHO fold. The held-out heat's endpoint and gas labels are not used to build its features; targets before 60 s are excluded. The reported scores are therefore lower than a random split but reflect an unseen heat.
+  \item \textbf{Combined model.} The 0.5/0.5 blend of HGB and the mean-profile prior improves both targets over either component (CO$_2$ 0.674 versus 0.594/0.643; CO 0.849 versus 0.838/0.827). Per-heat and group models are reported as alternative combinations.
+  \item \textbf{Actionable outputs.} The pipeline produces continuous curves, two complementary delay measures, per-heat accuracy, cumulative-emission errors, and predictions for the heat with a missing gas record.
+\end{itemize}
+
+\subsection{Weaknesses and limitations}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Small sample of heats.} Nine labelled heats cannot cover the operating envelope. The high-flow heat 6C02057 is an extrapolation; its CO$_2$ $R^2$ is only 0.30. The bootstrap interval for the onset-law exponent is correspondingly wide (it includes zero).
+  \item \textbf{Absolute delay is biased.} The known-shift test gives per-shift biases from $-24.5$ to $+37.0$ s; the windowed estimator cannot recover absolute delays. The relative flow trend is more reliable than any single value, and the CO bins are non-monotone. The onset delay is reproducible but includes transport, mixing and analyzer response, and its fitted exponent is not a physical constant.
+  \item \textbf{Hold-out scope.} The reconstruction scores are computed on the cleaned grid after the same median/SG pre-filter, so they measure interpolation fidelity to the cleaned surface rather than denoising against a noise-free reference. The independent spike-recall test covers the outlier-removal side. The high-flow heat has the lowest temporal score (0.928).
+  \item \textbf{Missing label heat.} Attachment 1 has no usable CO$_2$/CO record. Its predictions are shown but cannot be scored.
+  \item \textbf{Empirical gas ratios.} The cumulative slopes (3.15 and 6.44) and end ratios (2.90 and 5.62) are not stoichiometric ratios; they reflect analyzer normalization and dilution. The negative regression intercepts show that the relation is not proportional.
+  \item \textbf{Limited spectral contribution.} Oxygen features dominate; spectra add about 0.018 to the combined CO$_2$ score and 0.010 to CO. A richer physical spectral representation might extract more information but would need more labelled heats.
+\end{itemize}

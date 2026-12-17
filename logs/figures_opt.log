@@ -1,0 +1,19 @@
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:69: UserWarning: The figure layout has changed to tight
+  fig.tight_layout(rect=(0, 0.05, 1, 1))
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:349: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:98: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:122: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:194: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:225: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:253: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:290: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/a/Desktop/Temporary/亚太杯/B2/code/make_figures.py:308: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+figures done

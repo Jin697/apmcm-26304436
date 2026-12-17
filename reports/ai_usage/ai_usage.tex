@@ -1,0 +1,136 @@
+% ============================================================================
+%  APMCM 2026 “AI工具使用详情” PDF 模板
+%  官方要求文件名：AI工具使用详情.pdf
+%  内容四部分：工具名称/版本；使用目的与环节；关键交互记录；采纳内容与人工修改。
+%  推荐由 tools/build_ai_usage.py 自动填充并编译（XeLaTeX + ctex）。
+%  手工使用：把 %%KEY%% 占位替换为实际内容后，用 xelatex 编译。
+% ============================================================================
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.25}
+\title{\textbf{AI工具使用详情说明}\\[2pt] \large AI Tool Usage Details}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+参赛编号 / Team ID & \textbf{apmcm26304436} \\
+题号 / Problem & \textbf{B} \\
+提交日期 / Date & 2026-11-29 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{一、所用 AI 工具名称和版本}
+% 官方要求：工具名称和版本。
+\begin{longtable}{@{}p{0.06\textwidth}p{0.17\textwidth}p{0.17\textwidth}p{0.14\textwidth}p{0.12\textwidth}p{0.20\textwidth}@{}}
+\toprule
+编号 & 工具名称 & 版本/型号 & 开发机构/公司 & 使用日期 & 用途（辅助环节） \\
+\midrule
+\endfirsthead
+\toprule
+编号 & 工具名称 & 版本/型号 & 开发机构/公司 & 使用日期 & 用途（辅助环节） \\
+\midrule
+\endhead
+1 & Claude Code & 2.1.233 & Anthropic & 2026-11-26 to 2026-11-29 & 题意梳理、代码草稿与调试、数据管线实现、图表排版、LaTeX 与英文润色、一致性检查 \\
+\bottomrule
+\end{longtable}
+
+\section{二、使用目的和应用环节}
+\begin{itemize}[leftmargin=*]
+\item \textbf{AI-1}（题意解析与建模大纲，工具 1：Claude Code）：把赛题拆成 Q1/Q2/Q3 的输入、输出、约束与验证计划，形成 model\_plan 草稿
+\item \textbf{AI-2}（数据处理与 Q1 代码，工具 1：Claude Code）：起草 xlsb 解析、异常点检测、插值修复与三维曲面绘图的 Python 代码
+\item \textbf{AI-3}（Q2 连续信号与时延，工具 1：Claude Code）：实现累积氧单调化/平滑求导、烟气清洗、累积排放积分与分窗时延回归
+\item \textbf{AI-4}（Q3 预测模型，工具 1：Claude Code）：实现光谱特征、留一炉次验证、梯度提升与相似度加权组合模型
+\item \textbf{AI-5}（图表、LaTeX 与语言，工具 1：Claude Code）：统一图表风格、生成 LaTeX 表格/图注、润色英文并检查格式与数字一致性
+\item \textbf{AI-6}（结果复核与优化，工具 1：Claude Code）：复核参考材料与 B2 结果，修正 Q1 平滑伪影、稳定 Q1 验证、补充 Q2 响应起始时延并完善 Q3 报告
+\end{itemize}
+
+\section{三、关键交互记录（重要提示词与回复）}
+% 官方要求：关键交互记录。按时间/编号列出；提示词与回复可摘要，但必须可核查。
+\subsection*{AI-1（2026-11-26，题意解析与建模大纲，工具 1）}
+\begin{quote}\small
+\textbf{使用目的：}把赛题拆成 Q1/Q2/Q3 的输入、输出、约束与验证计划，形成 model\_plan 草稿\par
+\textbf{关键提示词 / prompt：}\par
+\begin{quote}\small 阅读 Problem B 原文（双模态火焰光谱/烟气时序），逐问列出输入、输出、决策变量、约束、交付物；给出候选模型、主模型与基线、验证与敏感性计划。\end{quote}
+\textbf{回复摘要 / response：}\par
+\begin{quote}\small 生成逐问任务表和候选模型清单（Hampel+样条、分窗互相关、HGB+相似度集成），并指出 Attachment 1 烟气全零、65535 饱和、两套波长网格等数据事实。\end{quote}
+\textbf{论文位置：}Sections 1, 4-7\par
+\end{quote}
+\subsection*{AI-2（2026-11-26，数据处理与 Q1 代码，工具 1）}
+\begin{quote}\small
+\textbf{使用目的：}起草 xlsb 解析、异常点检测、插值修复与三维曲面绘图的 Python 代码\par
+\textbf{关键提示词 / prompt：}\par
+\begin{quote}\small 写可复现代码：读取 10 个 xlsb，识别 65535 饱和与孤立尖峰，Hampel+三次插值修复，SG 平滑，输出 10 个连续三维光谱面和统计指标。\end{quote}
+\textbf{回复摘要 / response：}\par
+\begin{quote}\small 给出 io/清洗/绘图脚本草稿，包含饱和掩膜、时间与波长双域阈值、合成尖峰注入验证和留块重建验证。\end{quote}
+\textbf{论文位置：}Section 5.1, Figures 1-2\par
+\end{quote}
+\subsection*{AI-3（2026-11-26，Q2 连续信号与时延，工具 1）}
+\begin{quote}\small
+\textbf{使用目的：}实现累积氧单调化/平滑求导、烟气清洗、累积排放积分与分窗时延回归\par
+\textbf{关键提示词 / prompt：}\par
+\begin{quote}\small 实现 PAVA+SG 求氧枪流量，Hampel+SG 清洗 CO2/CO，梯形积分求累积排放；用滑动窗口拟合 q\_g(t)=eta(t)q(t-tau) 估计时延，并按流量分箱与固定效应回归检验高流量→小时延。\end{quote}
+\textbf{回复摘要 / response：}\par
+\begin{quote}\small 给出时变增益窗口回归代码、分箱统计、按炉次 bootstrap 置信区间与敏感性扫描脚本。\end{quote}
+\textbf{论文位置：}Section 5.2, Figures 3-5\par
+\end{quote}
+\subsection*{AI-4（2026-11-27，Q3 预测模型，工具 1）}
+\begin{quote}\small
+\textbf{使用目的：}实现光谱特征、留一炉次验证、梯度提升与相似度加权组合模型\par
+\textbf{关键提示词 / prompt：}\par
+\begin{quote}\small 构造波段/PCA/时序特征；用 Q2 时延对齐；留一炉次训练 HGB、Ridge、均值曲线、相似度专家和分组模型；输出 R2/RMSE/MAE、累计排放误差和敏感性。\end{quote}
+\textbf{回复摘要 / response：}\par
+\begin{quote}\small 给出特征与 LOHO 评估代码草稿；给出非线性 HGB 优于线性模型、组合模型优于单模型的结果。\end{quote}
+\textbf{论文位置：}Section 5.3, Figures 6-8\par
+\end{quote}
+\subsection*{AI-5（2026-11-27，图表、LaTeX 与语言，工具 1）}
+\begin{quote}\small
+\textbf{使用目的：}统一图表风格、生成 LaTeX 表格/图注、润色英文并检查格式与数字一致性\par
+\textbf{关键提示词 / prompt：}\par
+\begin{quote}\small 按 APMCM 2026 格式排版：摘要页第一页、目录第二页、每页页眉、附录源码；检查所有数字与 key\_numbers.json 一致；润色英文。\end{quote}
+\textbf{回复摘要 / response：}\par
+\begin{quote}\small 给出 LaTeX 分节草稿、图注、引用格式与自动检查结果。\end{quote}
+\textbf{论文位置：}Whole manuscript\par
+\end{quote}
+\subsection*{AI-6（2026-11-29，结果复核与优化，工具 1）}
+\begin{quote}\small
+\textbf{使用目的：}复核参考材料与 B2 结果，修正 Q1 平滑伪影、稳定 Q1 验证、补充 Q2 响应起始时延并完善 Q3 报告\par
+\textbf{关键提示词 / prompt：}\par
+\begin{quote}\small 审计 B2 论文、代码与结果，参考提供的 B 题资料和另一份论文，找出值得优化的地方并实现；重点检查 Q1 三维曲面伪影、Q2 时延可靠性和 Q3 融合/消融报告。\end{quote}
+\textbf{回复摘要 / response：}\par
+\begin{quote}\small 定位到 Q1 多项式平滑负向过冲导致零值墙、单次留块随机性大；Q2 绝对窗口时延偏差大且缺少可解释的响应时延；Q3 只有逐炉均值、消融不完整。建议并实现 7×5 中值预滤波、20 次重复留块、f=5\% 响应起始时延与幂律拟合、合并/分组指标以及合并模型消融；并指出只有一个高流量炉次时幂律指数不可识别。\end{quote}
+\textbf{论文位置：}Sections 5.1-5.3, 6, 7\par
+\end{quote}
+
+\section{四、采纳内容和人工修改情况}
+% 官方要求：采纳内容和人工修改。逐条说明哪些建议被采纳、队员如何修改与验证。
+\begin{enumerate}[leftmargin=*]
+\item \textbf{AI-1}：采纳——采用其任务分解结构与验证清单；采纳 Hampel/样条清洗、窗口化时延估计、梯度提升+组合模型的技术路线。；人工修改/验证——队员复核全部公式与假设；对时延定义、基线选择和模型组合方式重新取舍；所有参数与范围由队员核对后写入 model\_plan.md。
+\item \textbf{AI-2}：采纳——采纳数据读取、掩膜与插值流程；采纳合成验证与 R\textasciicircum{}2 指标。；人工修改/验证——队员检查阈值与误检率，调整 kappa 和窗口长度；确认负值截断；重跑代码并核对所有统计数字。
+\item \textbf{AI-3}：采纳——采纳时变增益模型与分窗估计；采纳固定效应回归和 bootstrap。；人工修改/验证——队员检查阶梯累积量造成的伪流量，调整 SG 窗口；剔除不合理窗口；核对时延量纲与积分单位。
+\item \textbf{AI-4}：采纳——采纳特征构造、LOHO 划分和组合模型；采纳消融与噪声/时延敏感性。；人工修改/验证——队员复核训练/验证无标签泄漏；确认 PCA/标准化只在训练炉拟合；重跑并核对 R2/RMSE；对无法解释的炉次误差进行讨论。
+\item \textbf{AI-5}：采纳——采纳排版结构、图注与语言修改建议；采纳自动检查流程。；人工修改/验证——队员重写摘要与关键段落，核对文献真实性，删除无法核验的引用，最终对全文负责。
+\item \textbf{AI-6}：采纳——采纳上述改进；未采纳参考论文中 Attachment 5 采样间隔为 1.0 s 的说法，因为原始累积氧增量与 CO2/CO 量级表明该炉为真实高流量、0.5 s 采样的短炉次。；人工修改/验证——队员需复核中值滤波窗口、响应起始时延定义、20 次留块设置与新增数字，重跑代码并用自己的语言重写相关段落。
+\end{enumerate}
+
+\section{五、队员独立完成声明}
+本参赛队仅将 AI 工具作为辅助手段，用于代码草稿/调试、图表排版、英文润色等环节；所有 AI 工具已在论文参考文献中列出并在正文相应位置标注。参赛作品的核心模型构建、算法设计与求解、结果分析均由参赛队独立完成；参赛队已对 AI 生成内容进行验证、修改并对其正确性、可靠性和学术规范性负责。
+
+\noindent The team used AI tools only as auxiliary aids. All core model construction, algorithm design and solution, and result analysis were completed independently by the team. AI-generated or AI-assisted content is marked in the paper, and the tools are listed in the References. The team verified and modified AI-assisted content and takes full responsibility for its correctness and academic integrity.
+
+\vfill
+\noindent\small 本说明由参赛队填写并负责；如内容与实际不符，按竞赛规则处理。
+
+\end{document}

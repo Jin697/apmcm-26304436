@@ -1,0 +1,373 @@
+{
+  "synthetic_validation": {
+    "n": 204800,
+    "n_injected": 1000,
+    "recall": 0.995,
+    "precision": 0.9369114877589454,
+    "f1": 0.965082444228904,
+    "flagged_fraction": 0.005185546875
+  },
+  "heats": [
+    {
+      "name": "6B03205",
+      "n": 1479,
+      "n_wavelengths": 2047,
+      "sat_fraction": 0.0,
+      "time_outlier_fraction": 0.0017189026108228108,
+      "wavelength_outlier_fraction": 0.0014014803569794745,
+      "total_outlier_fraction": 0.0031081617155731454,
+      "reconstruction_rmse": 226.15753564508873,
+      "nrmse_pct": 5.217766151725485,
+      "r2_cubic": 0.9972770204318276,
+      "r2_linear": 0.9895792319750343,
+      "r2_temporal_median": 0.9934445228284128,
+      "linear_baseline_rmse": 392.846939048823,
+      "rmse_improvement_pct": 44.992173080809806,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9943207660577893,
+        0.9982034488800254
+      ],
+      "r2_temporal_iqr": [
+        0.9861897100593257,
+        0.996375093702505
+      ],
+      "rmse_improvement_iqr": [
+        37.017670804247814,
+        53.27304882776535
+      ],
+      "injection": {
+        "recall_amp50": 0.8646666666666667,
+        "flagged_amp50": 0.001961345830719802,
+        "recall_amp100": 1.0,
+        "flagged_amp100": 0.0020267460453514156
+      },
+      "runtime_s": 3.447199821472168
+    },
+    {
+      "name": "6B03206",
+      "n": 1311,
+      "n_wavelengths": 2047,
+      "sat_fraction": 4.8442083948640955e-06,
+      "time_outlier_fraction": 0.0012896773272788181,
+      "wavelength_outlier_fraction": 0.003532918445515884,
+      "total_outlier_fraction": 0.00479986525648034,
+      "reconstruction_rmse": 520.3422427049462,
+      "nrmse_pct": 7.456329010390914,
+      "r2_cubic": 0.9943073023725106,
+      "r2_linear": 0.9842284855216741,
+      "r2_temporal_median": 0.9848492369716296,
+      "linear_baseline_rmse": 848.7975909217328,
+      "rmse_improvement_pct": 47.4322578939469,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9887405371278666,
+        0.9976376672036733
+      ],
+      "r2_temporal_iqr": [
+        0.9710554358970513,
+        0.9913886560354328
+      ],
+      "rmse_improvement_iqr": [
+        20.751022506447338,
+        55.021199350673065
+      ],
+      "injection": {
+        "recall_amp50": 0.85,
+        "flagged_amp50": 0.003967034043978705,
+        "recall_amp100": 0.9993333333333333,
+        "flagged_amp100": 0.004047895061031436
+      },
+      "runtime_s": 3.117332935333252
+    },
+    {
+      "name": "6B03270",
+      "n": 1413,
+      "n_wavelengths": 2047,
+      "sat_fraction": 0.0,
+      "time_outlier_fraction": 0.00036993359519100154,
+      "wavelength_outlier_fraction": 0.0021380087408048166,
+      "total_outlier_fraction": 0.0025051764773401843,
+      "reconstruction_rmse": 299.45720408572595,
+      "nrmse_pct": 6.067262946252946,
+      "r2_cubic": 0.9963184918181611,
+      "r2_linear": 0.987086231156165,
+      "r2_temporal_median": 0.9843477833075746,
+      "linear_baseline_rmse": 531.8108480976917,
+      "rmse_improvement_pct": 51.49857969923079,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9942961495181842,
+        0.9972536750478025
+      ],
+      "r2_temporal_iqr": [
+        0.9739538812450369,
+        0.991651780472203
+      ],
+      "rmse_improvement_iqr": [
+        29.47870559779894,
+        57.91953401084292
+      ],
+      "injection": {
+        "recall_amp50": 0.85,
+        "flagged_amp50": 0.0024419074605925646,
+        "recall_amp100": 0.9993333333333333,
+        "flagged_amp100": 0.0025190057706183525
+      },
+      "runtime_s": 3.250411033630371
+    },
+    {
+      "name": "6B03271",
+      "n": 1420,
+      "n_wavelengths": 2047,
+      "sat_fraction": 3.4402801764175673e-06,
+      "time_outlier_fraction": 0.0006653501861191575,
+      "wavelength_outlier_fraction": 0.0027697695700337837,
+      "total_outlier_fraction": 0.0034230787755354796,
+      "reconstruction_rmse": 325.9172770033274,
+      "nrmse_pct": 6.482150555507225,
+      "r2_cubic": 0.9957979023995278,
+      "r2_linear": 0.98582368991167,
+      "r2_temporal_median": 0.9828863088569461,
+      "linear_baseline_rmse": 657.589663398439,
+      "rmse_improvement_pct": 40.95367438949743,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9900899646566403,
+        0.9969180282652357
+      ],
+      "r2_temporal_iqr": [
+        0.9714335418770867,
+        0.9889239795932403
+      ],
+      "rmse_improvement_iqr": [
+        29.3756398530301,
+        52.64035816184639
+      ],
+      "injection": {
+        "recall_amp50": 0.8726666666666667,
+        "flagged_amp50": 0.003043615872076622,
+        "recall_amp100": 0.996,
+        "flagged_amp100": 0.003106917027322705
+      },
+      "runtime_s": 3.327692747116089
+    },
+    {
+      "name": "6C02057",
+      "n": 775,
+      "n_wavelengths": 2047,
+      "sat_fraction": 0.0026272909214113496,
+      "time_outlier_fraction": 0.0011094126731487463,
+      "wavelength_outlier_fraction": 0.015186346659942954,
+      "total_outlier_fraction": 0.018912964684747152,
+      "reconstruction_rmse": 956.1393936659972,
+      "nrmse_pct": 11.640908475106993,
+      "r2_cubic": 0.986430237664357,
+      "r2_linear": 0.9637521005916871,
+      "r2_temporal_median": 0.9277927539951842,
+      "linear_baseline_rmse": 1495.2233164489035,
+      "rmse_improvement_pct": 34.90803028503929,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9794733584151082,
+        0.9896725914435384
+      ],
+      "r2_temporal_iqr": [
+        0.8661534253961956,
+        0.962219483588441
+      ],
+      "rmse_improvement_iqr": [
+        25.441540209961097,
+        46.89652138416386
+      ],
+      "injection": {
+        "recall_amp50": 0.8853333333333333,
+        "flagged_amp50": 0.015916920119135793,
+        "recall_amp100": 0.9873333333333333,
+        "flagged_amp100": 0.016021557905353232
+      },
+      "runtime_s": 2.7713611125946045
+    },
+    {
+      "name": "6C02058",
+      "n": 1343,
+      "n_wavelengths": 2047,
+      "sat_fraction": 0.0021115840299499367,
+      "time_outlier_fraction": 0.00871805933605687,
+      "wavelength_outlier_fraction": 0.007873061971444691,
+      "total_outlier_fraction": 0.01852264778451003,
+      "reconstruction_rmse": 797.7088657007939,
+      "nrmse_pct": 14.848129657909148,
+      "r2_cubic": 0.977944584425934,
+      "r2_linear": 0.9421952430092972,
+      "r2_temporal_median": 0.9520158317655067,
+      "linear_baseline_rmse": 1376.3740361990353,
+      "rmse_improvement_pct": 42.91756653881011,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9691915655438856,
+        0.9847106634429776
+      ],
+      "r2_temporal_iqr": [
+        0.9398633443376057,
+        0.9656675491900437
+      ],
+      "rmse_improvement_iqr": [
+        31.892158624829044,
+        48.08780760833506
+      ],
+      "injection": {
+        "recall_amp50": 0.9093333333333333,
+        "flagged_amp50": 0.009261869521203323,
+        "recall_amp100": 0.996,
+        "flagged_amp100": 0.009306247342332331
+      },
+      "runtime_s": 3.1739561557769775
+    },
+    {
+      "name": "6C02059",
+      "n": 1555,
+      "n_wavelengths": 2047,
+      "sat_fraction": 3.141606334735013e-05,
+      "time_outlier_fraction": 0.00048160825111487755,
+      "wavelength_outlier_fraction": 0.013308786915837936,
+      "total_outlier_fraction": 0.01380798816242733,
+      "reconstruction_rmse": 595.747195807227,
+      "nrmse_pct": 7.476822757578348,
+      "r2_cubic": 0.9944046065099444,
+      "r2_linear": 0.9835724973475772,
+      "r2_temporal_median": 0.9819983378940506,
+      "linear_baseline_rmse": 1027.9811595170395,
+      "rmse_improvement_pct": 39.17362552524113,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9912581364236169,
+        0.996961347387707
+      ],
+      "r2_temporal_iqr": [
+        0.9521034532320332,
+        0.9905520232493835
+      ],
+      "rmse_improvement_iqr": [
+        28.213229870397427,
+        50.97945116914084
+      ],
+      "injection": {
+        "recall_amp50": 0.9026666666666666,
+        "flagged_amp50": 0.013010648474671585,
+        "recall_amp100": 0.9926666666666667,
+        "flagged_amp100": 0.01305337432082398
+      },
+      "runtime_s": 3.568049907684326
+    },
+    {
+      "name": "6C02060",
+      "n": 1373,
+      "n_wavelengths": 2047,
+      "sat_fraction": 0.00011599231604276914,
+      "time_outlier_fraction": 0.0004749992083346528,
+      "wavelength_outlier_fraction": 0.014403328054378337,
+      "total_outlier_fraction": 0.014984357048543496,
+      "reconstruction_rmse": 642.7216385889261,
+      "nrmse_pct": 7.916422768080567,
+      "r2_cubic": 0.9937328807913957,
+      "r2_linear": 0.9808458188564372,
+      "r2_temporal_median": 0.9719314336593803,
+      "linear_baseline_rmse": 1204.465172650283,
+      "rmse_improvement_pct": 44.30012387825239,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9918990937910043,
+        0.995856013613932
+      ],
+      "r2_temporal_iqr": [
+        0.9668690899486206,
+        0.9801031326845018
+      ],
+      "rmse_improvement_iqr": [
+        35.78950134407948,
+        55.45800718437589
+      ],
+      "injection": {
+        "recall_amp50": 0.892,
+        "flagged_amp50": 0.013772130604501427,
+        "recall_amp100": 0.994,
+        "flagged_amp100": 0.01382514549741668
+      },
+      "runtime_s": 4.04123330116272
+    },
+    {
+      "name": "6C02107",
+      "n": 1459,
+      "n_wavelengths": 2047,
+      "sat_fraction": 0.0007064953711159915,
+      "time_outlier_fraction": 0.001268343348714396,
+      "wavelength_outlier_fraction": 0.013838603643708022,
+      "total_outlier_fraction": 0.015807080556879072,
+      "reconstruction_rmse": 795.1290187709242,
+      "nrmse_pct": 10.46637153405123,
+      "r2_cubic": 0.9890390286648593,
+      "r2_linear": 0.9695714295557547,
+      "r2_temporal_median": 0.946509363157773,
+      "linear_baseline_rmse": 1434.3423720726053,
+      "rmse_improvement_pct": 39.793477642903305,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9847861171208488,
+        0.9914843860288234
+      ],
+      "r2_temporal_iqr": [
+        0.9031058558891591,
+        0.9556650694367783
+      ],
+      "rmse_improvement_iqr": [
+        33.20572961431832,
+        47.17258404076158
+      ],
+      "injection": {
+        "recall_amp50": 0.9086666666666666,
+        "flagged_amp50": 0.01361058309976016,
+        "recall_amp100": 0.9926666666666667,
+        "flagged_amp100": 0.01365411125058721
+      },
+      "runtime_s": 4.274378061294556
+    },
+    {
+      "name": "6C02108",
+      "n": 1461,
+      "n_wavelengths": 2047,
+      "sat_fraction": 0.0007600311234918498,
+      "time_outlier_fraction": 0.0004149575997595185,
+      "wavelength_outlier_fraction": 0.015320996954859903,
+      "total_outlier_fraction": 0.016491973195277173,
+      "reconstruction_rmse": 592.1416175888914,
+      "nrmse_pct": 7.298232338343532,
+      "r2_cubic": 0.9946690320396854,
+      "r2_linear": 0.9869004574424463,
+      "r2_temporal_median": 0.9721063248129258,
+      "linear_baseline_rmse": 966.8901939182346,
+      "rmse_improvement_pct": 33.9853523439824,
+      "holdout_draws": 20,
+      "r2_cubic_iqr": [
+        0.9915062103328441,
+        0.9959511408872072
+      ],
+      "r2_temporal_iqr": [
+        0.9392359285702319,
+        0.9822259861430689
+      ],
+      "rmse_improvement_iqr": [
+        23.22788487858223,
+        41.314026258379386
+      ],
+      "injection": {
+        "recall_amp50": 0.9186666666666666,
+        "flagged_amp50": 0.014985620264643305,
+        "recall_amp100": 0.9986666666666667,
+        "flagged_amp100": 0.015025410719414767
+      },
+      "runtime_s": 4.289917945861816
+    }
+  ],
+  "sensitivity_runs": 27
+}

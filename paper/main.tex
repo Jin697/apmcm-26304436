@@ -1,0 +1,90 @@
+% ============================================================================
+%  2026 APMCM 亚太杯英文主赛项论文模板
+%  官方要点：英文；字号 11 或 12；摘要页第一页、目录页第二页；
+%  正文（含摘要/目录）≤25 页，附录不限；每页顶部 Team # <编号> Page x of N；
+%  正文/图表无中文；任何页面不得出现姓名/学校；附录须含软件名称与全部源程序。
+%  编译：latexmk -xelatex main.tex   （或 ./build.sh）
+%  填写：preamble.tex 的参赛编号/题号/标题；sections/*.tex 的正文
+%  AI：若使用 AI，务必阅读 knowledge/ai-usage-rules.md，并完成正文标注、
+%      参考文献工具条目、文末声明与 `AI工具使用详情.pdf`。
+% ============================================================================
+\documentclass[12pt,a4paper]{article}
+
+% ---------- 基础宏包 ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{iftex}
+% 官方要求英文、字号 11/12。推荐用 XeLaTeX 编译（可处理中文路径/官方中文声明）。
+% 若用 pdfLaTeX，也会加载 CJKutf8 以支持“本参赛队未使用任何AI工具”这一句。
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{newtxtext,newtxmath}   % Times 系列（pdfLaTeX）
+  \usepackage{CJKutf8}
+  \newcommand{\chinese}[1]{\begin{CJK*}{UTF8}{gbsn}#1\end{CJK*}}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,
+    UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \usepackage{unicode-math}
+  \setmathfont{texgyretermes-math.otf}
+  \usepackage{xeCJK}
+  \setCJKmainfont{FandolSong-Regular.otf}
+  \newcommand{\chinese}[1]{#1}
+\fi
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,multirow,array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}               % 页眉 Page x of N（N = 全文总页数）
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{threeparttable}
+\usepackage{microtype}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+
+\input{preamble}
+
+\begin{document}
+
+% 每页（摘要页、目录页、正文、附录）都使用同一页眉：Team # 编号 + Page x of N
+\pagestyle{fancy}
+
+% ---------- 第一页：摘要页（必须是第一页） ----------
+\input{sections/00_summary}
+
+% ---------- 第二页：目录页（官方要求） ----------
+\newpage
+\tableofcontents
+\newpage
+
+% ---------- 正文 ----------
+\input{sections/01_introduction}
+\input{sections/02_problem_analysis}
+\input{sections/03_assumptions_notation}
+\input{sections/04_data}
+\input{sections/05_models}
+\input{sections/06_validation}
+\input{sections/07_sensitivity}
+\input{sections/08_strengths_weaknesses}
+\input{sections/09_conclusion}
+\input{sections/10_references}
+
+% ---------- 附录（官方要求程序必须放入论文附录） ----------
+% 不要注释掉本行：APMCM 要求附录含源程序、软件名称与关键命令。
+% 同时把 code/ 打包进支撑材料（<题号+编号>fj.zip）。
+\input{sections/11_appendix}
+
+% 页眉的 “of N” 由 lastpage 宏包的 LastPage 提供（preamble.tex），
+% 不依赖固定标签；新增/删除附录页后重新编译即可自动更新总页数。
+
+\end{document}

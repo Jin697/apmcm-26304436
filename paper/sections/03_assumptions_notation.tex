@@ -1,0 +1,45 @@
+\section{Assumptions and Notation}
+\label{sec:assumptions}
+
+\subsection{Assumptions}
+\begin{enumerate}[leftmargin=*,label=A\arabic*.]
+  \item \textbf{Uniform sampling.} Adjacent rows are 0.5 s apart; row $i$ is $t_i=(i-1)\Delta t$ with $\Delta t=0.5$ s. The statement specifies this; all delays and integrals scale linearly if the step changes.
+  \item \textbf{Attachment 1 gas columns are missing.} The CO$_2$/CO columns of Attachment 1 are identically zero while the heat blows 3391 m$^3$ of oxygen for 739 s. A real converter cannot produce zero carbon oxides under these conditions, so we treat the two columns as missing rather than as measured zeros.
+  \item \textbf{Saturation.} The value 65535 is the 16-bit ceiling and indicates a clipped sensor reading, not a real intensity; it is treated as missing and interpolated.
+  \item \textbf{Gas units.} The CO$_2$/CO entries are instantaneous volume flows in m$^3$/s; total emissions are their time integrals in m$^3$.
+  \item \textbf{Monotone oxygen.} Cumulative oxygen is non-decreasing and the lance flow satisfies $q(t)=\mathrm dV/\mathrm dt\ge0$.
+  \item \textbf{Quasi-stationary delay.} Within a 150 s window the gas-transport and mixing delay is approximately constant; the delay may change between windows. The effective delay is non-increasing in lance flow. This is the problem statement's stated physical tendency; we test it rather than impose it.
+  \item \textbf{Cross-heat transfer.} Normalized spectral shape, temporal changes and a small set of label-free heat descriptors transfer across heats better than absolute intensity. This justifies shape normalization and LOHO validation.
+  \item \textbf{Validation protocol.} Leave-one-heat-out is the primary generalization measure; a random within-heat split is only an optimistic reference.
+\end{enumerate}
+
+\subsection{Notation}
+Table~\ref{tab:notation} lists the main symbols and units used throughout the paper.
+\begin{table}[H]
+\centering
+\small
+\caption{Main symbols.}
+\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Symbol & Meaning & Unit \\
+\midrule
+$t_i$ & time of row $i$, $t_i=(i-1)\Delta t$ & s \\
+$\lambda_j$ & $j$-th wavelength & nm \\
+$I_{ij}$ & raw flame intensity & W/cm$^2$ \\
+$\tilde I_{ij}$ & cleaned intensity & W/cm$^2$ \\
+$\hat S(t,\lambda)$ & continuous spectral surface & W/cm$^2$ \\
+$V(t)$ & cumulative oxygen consumption & m$^3$ \\
+$q(t)$ & oxygen-lance flow rate & m$^3$/s \\
+$q_g(t)$ & CO$_2$ or CO volume flow & m$^3$/s \\
+$E_g(t)$ & cumulative emission $\int_0^t q_g(s)\mathrm ds$ & m$^3$ \\
+$\tau_g(q)$ & effective gas delay at flow $q$ & s \\
+$\kappa_t,\kappa_\lambda$ & Hampel thresholds in time/wavelength & MAD units \\
+$w_t,w_\lambda$ & Hampel window lengths & samples \\
+$x_t$ & feature vector at a delayed instant & -- \\
+$y_t$ & gas target at time $t$ & m$^3$/s \\
+$K$ & number of LOHO folds (nine labelled heats) & -- \\
+$R^2$, RMSE, MAE & coefficient of determination, root mean squared error, mean absolute error & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}

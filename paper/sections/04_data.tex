@@ -1,0 +1,37 @@
+\section{Data Description and Preprocessing}
+\label{sec:data}
+
+\subsection{Dataset}
+Ten heats are provided (Attachments 1--10). Each attachment contains 2047 wavelengths, a cumulative oxygen column and two flue-gas columns. The 6B group (Attachments 1--4) uses 340.535--1027.963 nm; the 6C group (Attachments 5--10) uses 339.390--1023.303 nm. The row count ranges from 775 (387 s) to 1555 (777 s). All spectral intensities are non-negative integers; cumulative oxygen and gas flows are stored as decimals. The value 65535 appears when the 16-bit sensor saturates. Table~\ref{tab:data} summarises the data.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Attachment summary. The last two columns are the maximum CO$_2$/CO flows; Attachment 1 has no usable gas record.}
+\label{tab:data}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Heat & Rows & Duration (s) & Total O$_2$ (m$^3$) & Saturation & Max CO$_2$ & Max CO \\
+\midrule
+6B03205 & 1479 & 739 & 3391 & 0.000\% & -- & -- \\
+6B03206 & 1311 & 655 & 3319 & 0.000\% & 24.39 & 52.87 \\
+6B03270 & 1413 & 706 & 3329 & 0.000\% & 23.52 & 63.79 \\
+6B03271 & 1420 & 710 & 3425 & 0.000\% & 24.55 & 48.27 \\
+6C02057 & 775 & 387 & 3537 & 0.263\% & 19.74 & 43.78 \\
+6C02058 & 1343 & 671 & 3339 & 0.211\% & 20.87 & 49.83 \\
+6C02059 & 1555 & 777 & 3601 & 0.003\% & 22.69 & 47.15 \\
+6C02060 & 1373 & 686 & 3307 & 0.012\% & 20.50 & 48.68 \\
+6C02107 & 1459 & 729 & 3405 & 0.071\% & 20.95 & 50.94 \\
+6C02108 & 1461 & 730 & 3489 & 0.076\% & 20.67 & 47.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two facts drive the design. First, the 6B and 6C spectra use different wavelength grids; all cross-heat features are therefore interpolated to the common interval 340.535--1023.303 nm on 1024 points. Second, Attachment 1's gas columns are all zero. This is not a valid measurement (Assumption A2), so Q2 reports its oxygen curves only and Q3 reports a prediction without a label-based score.
+
+\subsection{Exploratory observations}
+The cumulative-oxygen increments are quantized: most non-zero half-second increments are 2.3 or 4.7 m$^3$, with zeros in between. Direct differentiation therefore gives a spurious 0/9.4 m$^3$/s sawtooth; this is why we smooth and differentiate the monotone reconstruction instead of differencing raw rows. The CO$_2$ flow rises early, peaks and then declines, whereas CO keeps rising and dominates late in the blow. In a representative heat (6B03206) the cumulative CO/CO$_2$ ratio increases from about 0.13 in the first fifth of the oxygen to about 3.15 in the last fifth, consistent with the transition from early CO$_2$-forming to late CO-forming decarburization; the same qualitative trend appears in the other labelled heats.
+
+For the spectra, saturation is absent in the 6B group but reaches 0.263\% in heat 6C02057. Isolated spikes occur in both time and wavelength, and several heats contain short single-frame intensity dropouts (a 5--10$\times$ dip lasting one to three frames). We treat the dropouts as sensor glitches and suppress them with the median pre-filter described in Section~\ref{sec:q1}. Figure~\ref{fig:q2_curves} shows the reconstructed signals for a representative heat, and Figure~\ref{fig:q2_grid} shows the flow and gas trends for all ten heats.
+
+\aiassist{AI assisted with the data-inventory code and the exploratory summaries; the team verified the missing-gas and saturation findings against the raw attachments.}{1}

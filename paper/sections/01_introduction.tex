@@ -1,0 +1,20 @@
+\section{Introduction}
+\label{sec:intro}
+
+Converter steelmaking is the main long-process route for producing high-quality steel. Oxygen is blown through a water-cooled lance onto the molten bath, where carbon, silicon, manganese and phosphorus are oxidized; the endpoint is reached when the carbon content and temperature satisfy the steel grade \cite{ghosh2008}. The converter mouth is the only accessible observation window. A spectrometer can record the flame spectrum in real time, whereas a Raman flue-gas analyzer measures CO and CO$_2$ after the gas has travelled through a long pipeline. The analyzer therefore reports a delayed picture of the bath, and the delay increases the difficulty of endpoint control and shortens the life of expensive probes \cite{gao2026}.
+
+The two modalities are complementary in time. Flame spectra react immediately to bath chemistry, while flue-gas records are delayed but carry a quantitative carbon balance. Recent work on the same class of industrial data used spectral features and a fully connected network to predict cumulative flue-gas flow and analysed spectral/gas temporal discrepancies by cross-correlation \cite{gao2026}. That study establishes the feasibility of spectrum-driven gas prediction, but the delay is treated as a diagnostic rather than as an explicit, flow-dependent quantity to be estimated and then embedded in the predictor. It also leaves open how models trained on individual heats should be combined so that they generalize to an unseen heat.
+
+This paper addresses three connected tasks. First, we remove outliers from the $1400\times2047$ spectral matrices and reconstruct continuous 3-D spectral surfaces for all ten heats. Second, we reconstruct the oxygen and flue-gas time series, quantify their relationship, and estimate the flue-gas time delay as a function of lance flow. Third, we use the continuous spectra to predict flue-gas information in real time and validate the predictor with leave-one-heat-out (LOHO) experiments over the ten heats.
+
+Our contributions are:
+\begin{itemize}[leftmargin=*]
+  \item A robust two-domain outlier detector for saturated and spiky spectral grids, with synthetic-ground-truth precision/recall and blocked hold-out reconstruction error.
+  \item A time-varying-gain delay estimator that separates the slow carbon-availability trend from the fast lance-flow response; the estimated delay decreases with flow on average, in both CO$_2$ and CO channels.
+  \item A delay-aware dual-modal predictor that combines a global gradient-boosting model with a mean-profile prior; LOHO $R^2$ reaches 0.674 (CO$_2$) and 0.849 (CO) on the nine labelled heats, with all per-heat scores positive. Similarity-weighted and group models are also reported.
+  \item A transparent treatment of the unlabeled heat (Attachment 1), whose CO$_2$/CO columns are all zero, and of the two different wavelength grids.
+\end{itemize}
+
+The remainder of the paper gives the problem analysis (Section~\ref{sec:analysis}), assumptions and notation (Section~\ref{sec:assumptions}), data (Section~\ref{sec:data}), models and results (Section~\ref{sec:models}), validation (Section~\ref{sec:validation}), sensitivity (Section~\ref{sec:sensitivity}), strengths and weaknesses (Section~\ref{sec:sw}), and conclusions (Section~\ref{sec:conclusion}).
+
+\aiassist{The literature summary and the initial draft of this introduction were prepared with AI assistance; the team checked the cited sources and rewrote the contribution list.}{1}

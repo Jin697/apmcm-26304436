@@ -1,0 +1,50 @@
+\clearpage
+\appendix
+\pdfbookmark[0]{Appendix}{app:start}
+
+\section{Runtime Environment and Reproduction}
+\label{app:environment}
+\begin{itemize}[leftmargin=*]
+  \item Operating system: macOS (Darwin 27.2.0), Apple Silicon.
+  \item Python 3.14.6; NumPy 2.5.2 \cite{harris2020}; SciPy 1.18.1 \cite{virtanen2020}; pandas 3.0.5; matplotlib 3.11.1; scikit-learn 1.9.1 \cite{pedregosa2011}; pyxlsb 1.0.10; openpyxl 3.1.5.
+  \item No data beyond the ten official attachments is used.
+  \item Random seed: 20261126 for all bootstrap, PCA, clustering, HGB training and synthetic-injection experiments.
+  \item From the run directory, the complete pipeline is
+\begin{lstlisting}[language=bash, style=code]
+python code/q1_spectra.py     # Q1 cleaning, reconstruction, validation
+python code/q2_timeseries.py  # Q2 continuous signals, relations, delay
+python code/q3_prediction.py  # Q3 features, LOHO, ablations, sensitivity
+python code/make_figures.py   # all figures
+\end{lstlisting}
+  \item The raw \texttt{xlsb} files are read once and cached as compressed arrays; every reported number is written to \texttt{results/}. The whole run takes about 15 minutes on the test machine.
+\end{itemize}
+
+\section{Source Code: Data Parsing and Orchestration}
+\label{app:io}
+\lstinputlisting[style=code,caption={code/io\_data.py: parse the official xlsb files into compressed caches.}]{../code/io_data.py}
+\lstinputlisting[style=code,caption={code/run\_all.py: reproduce all results and figures.}]{../code/run_all.py}
+
+\section{Source Code: Data Utilities}
+\label{app:common}
+\lstinputlisting[style=code,caption={code/common.py: shared loading, robust cleaning and monotone oxygen reconstruction.}]{../code/common.py}
+
+\section{Source Code: Problem 1}
+\label{app:q1}
+\lstinputlisting[style=code,caption={code/q1\_spectra.py: two-domain outlier detection, cubic repair, Savitzky--Golay denoising and validation.}]{../code/q1_spectra.py}
+
+\section{Source Code: Problem 2}
+\label{app:q2}
+\lstinputlisting[style=code,caption={code/q2\_timeseries.py: continuous signals, cumulative emissions, time-varying-gain delay and sensitivity.}]{../code/q2_timeseries.py}
+
+\section{Source Code: Problem 3}
+\label{app:q3}
+\lstinputlisting[style=code,caption={code/q3\_prediction.py: features, delay alignment, LOHO models, ablations and sensitivity.}]{../code/q3_prediction.py}
+
+\section{Source Code: Figures}
+\label{app:fig}
+\lstinputlisting[style=code,caption={code/make\_figures.py: all publication figures.}]{../code/make_figures.py}
+\lstinputlisting[style=code,caption={code/plot\_helpers.py: figure style and drawing helpers imported by make\_figures.py.}]{../code/plot_helpers.py}
+
+\section{Supplementary Tables}
+\label{app:tables}
+The complete per-heat metrics, delay windows, sensitivity runs and AI usage records are provided in the supporting materials \texttt{Bapmcm26304436fj.zip}. The paper reports every number that is needed to reproduce the conclusions.

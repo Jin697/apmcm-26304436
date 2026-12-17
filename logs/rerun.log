@@ -1,0 +1,114 @@
+6B03205 {'name': '6B03205', 'n': 1479, 'wavelength_start': 340.5350036621094, 'wavelength_end': 1027.9630126953125, 'co2_max': 0.0, 'co_max': 0.0}
+6B03206 {'name': '6B03206', 'n': 1311, 'wavelength_start': 340.5350036621094, 'wavelength_end': 1027.9630126953125, 'co2_max': 24.39, 'co_max': 52.87}
+6B03270 {'name': '6B03270', 'n': 1413, 'wavelength_start': 340.5350036621094, 'wavelength_end': 1027.9630126953125, 'co2_max': 23.52, 'co_max': 63.79}
+6B03271 {'name': '6B03271', 'n': 1420, 'wavelength_start': 340.5350036621094, 'wavelength_end': 1027.9630126953125, 'co2_max': 24.55, 'co_max': 48.27}
+6C02057 {'name': '6C02057', 'n': 775, 'wavelength_start': 339.3900146484375, 'wavelength_end': 1023.302978515625, 'co2_max': 19.74, 'co_max': 43.78}
+6C02058 {'name': '6C02058', 'n': 1343, 'wavelength_start': 339.3900146484375, 'wavelength_end': 1023.302978515625, 'co2_max': 20.87, 'co_max': 49.83}
+6C02059 {'name': '6C02059', 'n': 1555, 'wavelength_start': 339.3900146484375, 'wavelength_end': 1023.302978515625, 'co2_max': 22.69, 'co_max': 47.15}
+6C02060 {'name': '6C02060', 'n': 1373, 'wavelength_start': 339.3900146484375, 'wavelength_end': 1023.302978515625, 'co2_max': 20.5, 'co_max': 48.68}
+6C02107 {'name': '6C02107', 'n': 1459, 'wavelength_start': 339.3900146484375, 'wavelength_end': 1023.302978515625, 'co2_max': 20.95, 'co_max': 50.94}
+6C02108 {'name': '6C02108', 'n': 1461, 'wavelength_start': 339.3900146484375, 'wavelength_end': 1023.302978515625, 'co2_max': 20.67, 'co_max': 47.05}
+
+=== q1_spectra.py ===
+synthetic clean validation: precision 0.937, recall 0.995, F1 0.965
+6B03205: outliers 0.31% (sat 0.000%); R2 0.997 [0.9943207660577893, 0.9982034488800254], R2_t 0.993 [0.9861897100593257, 0.996375093702505]; NRMSE 5.2% (45.0% better than linear); recall+100% 1.000; 3.4s
+6B03206: outliers 0.48% (sat 0.000%); R2 0.994 [0.9887405371278666, 0.9976376672036733], R2_t 0.985 [0.9710554358970513, 0.9913886560354328]; NRMSE 7.5% (47.4% better than linear); recall+100% 0.999; 3.1s
+6B03270: outliers 0.25% (sat 0.000%); R2 0.996 [0.9942961495181842, 0.9972536750478025], R2_t 0.984 [0.9739538812450369, 0.991651780472203]; NRMSE 6.1% (51.5% better than linear); recall+100% 0.999; 3.3s
+6B03271: outliers 0.34% (sat 0.000%); R2 0.996 [0.9900899646566403, 0.9969180282652357], R2_t 0.983 [0.9714335418770867, 0.9889239795932403]; NRMSE 6.5% (41.0% better than linear); recall+100% 0.996; 3.3s
+6C02057: outliers 1.89% (sat 0.263%); R2 0.986 [0.9794733584151082, 0.9896725914435384], R2_t 0.928 [0.8661534253961956, 0.962219483588441]; NRMSE 11.6% (34.9% better than linear); recall+100% 0.987; 2.8s
+6C02058: outliers 1.85% (sat 0.211%); R2 0.978 [0.9691915655438856, 0.9847106634429776], R2_t 0.952 [0.9398633443376057, 0.9656675491900437]; NRMSE 14.8% (42.9% better than linear); recall+100% 0.996; 3.2s
+6C02059: outliers 1.38% (sat 0.003%); R2 0.994 [0.9912581364236169, 0.996961347387707], R2_t 0.982 [0.9521034532320332, 0.9905520232493835]; NRMSE 7.5% (39.2% better than linear); recall+100% 0.993; 3.6s
+6C02060: outliers 1.50% (sat 0.012%); R2 0.994 [0.9918990937910043, 0.995856013613932], R2_t 0.972 [0.9668690899486206, 0.9801031326845018]; NRMSE 7.9% (44.3% better than linear); recall+100% 0.994; 4.0s
+6C02107: outliers 1.58% (sat 0.071%); R2 0.989 [0.9847861171208488, 0.9914843860288234], R2_t 0.947 [0.9031058558891591, 0.9556650694367783]; NRMSE 10.5% (39.8% better than linear); recall+100% 0.993; 4.3s
+6C02108: outliers 1.65% (sat 0.076%); R2 0.995 [0.9915062103328441, 0.9959511408872072], R2_t 0.972 [0.9392359285702319, 0.9822259861430689]; NRMSE 7.3% (34.0% better than linear); recall+100% 0.999; 4.3s
+Q1 done
+
+=== q2_timeseries.py ===
+co2: 359 windows, lag median 24.5s, beta=-9.32 CI [-14.295715875150483, -2.281874397729142]; onset(f=0.05) normal 42.0 s, high 19.5 s, fit gamma=-1.1954764160390672
+co: 375 windows, lag median 20.0s, beta=-13.43 CI [-19.66763383309547, -4.248662259727125]; onset(f=0.05) normal 153.8 s, high 72.0 s, fit gamma=-1.1960913311368317
+shift validation: {
+ "6B03206_co2": {
+  "bias": 12.4375,
+  "rmse": 14.771700139117366
+ },
+ "6B03206_co": {
+  "bias": 16.3125,
+  "rmse": 22.75034340400162
+ },
+ "6C02058_co2": {
+  "bias": -0.25,
+  "rmse": 14.093438189455403
+ },
+ "6C02058_co": {
+  "bias": -1.5625,
+  "rmse": 6.942847038499408
+ },
+ "6C02108_co2": {
+  "bias": 2.4375,
+  "rmse": 16.83977805673222
+ },
+ "6C02108_co": {
+  "bias": 20.3125,
+  "rmse": 24.364741431010508
+ }
+}
+Q2 done
+
+=== q3_prediction.py ===
+features built 0.7359318733215332
+
+=== co2 ===
+  mean     : R2=0.643 RMSE=2.288 MAE=1.681
+    6B03206:0.78 6B03270:0.82 6B03271:0.77 6C02057:0.05 6C02058:0.69 6C02059:0.59 6C02060:0.76 6C02107:0.51 6C02108:0.81
+  ridge    : R2=0.533 RMSE=2.495 MAE=1.901
+    6B03206:0.77 6B03270:0.84 6B03271:0.75 6C02057:-0.77 6C02058:0.66 6C02059:0.53 6C02060:0.63 6C02107:0.56 6C02108:0.83
+  hgb      : R2=0.594 RMSE=2.496 MAE=1.802
+    6B03206:0.76 6B03270:0.78 6B03271:0.71 6C02057:0.27 6C02058:0.57 6C02059:0.52 6C02060:0.66 6C02107:0.53 6C02108:0.54
+  expert   : R2=0.525 RMSE=2.510 MAE=1.835
+    6B03206:0.78 6B03270:0.78 6B03271:0.83 6C02057:-0.73 6C02058:0.65 6C02059:0.44 6C02060:0.79 6C02107:0.33 6C02108:0.85
+  group    : R2=0.575 RMSE=2.401 MAE=1.744
+    6B03206:0.82 6B03270:0.84 6B03271:0.82 6C02057:-0.45 6C02058:0.59 6C02059:0.50 6C02060:0.64 6C02107:0.56 6C02108:0.85
+  combined : R2=0.674 RMSE=2.227 MAE=1.622
+    6B03206:0.79 6B03270:0.84 6B03271:0.77 6C02057:0.30 6C02058:0.72 6C02059:0.57 6C02060:0.73 6C02107:0.56 6C02108:0.79
+
+=== co ===
+  mean     : R2=0.827 RMSE=6.271 MAE=4.494
+    6B03206:0.92 6B03270:0.83 6B03271:0.92 6C02057:0.51 6C02058:0.96 6C02059:0.67 6C02060:0.88 6C02107:0.94 6C02108:0.81
+  ridge    : R2=0.802 RMSE=6.711 MAE=4.902
+    6B03206:0.91 6B03270:0.79 6B03271:0.90 6C02057:0.38 6C02058:0.94 6C02059:0.66 6C02060:0.87 6C02107:0.94 6C02108:0.83
+  hgb      : R2=0.838 RMSE=6.487 MAE=4.697
+    6B03206:0.91 6B03270:0.81 6B03271:0.86 6C02057:0.77 6C02058:0.92 6C02059:0.70 6C02060:0.87 6C02107:0.92 6C02108:0.77
+  expert   : R2=0.789 RMSE=6.660 MAE=4.936
+    6B03206:0.85 6B03270:0.83 6B03271:0.90 6C02057:0.22 6C02058:0.98 6C02059:0.64 6C02060:0.90 6C02107:0.96 6C02108:0.83
+  group    : R2=0.761 RMSE=6.854 MAE=5.018
+    6B03206:0.93 6B03270:0.84 6B03271:0.93 6C02057:0.03 6C02058:0.95 6C02059:0.58 6C02060:0.85 6C02107:0.93 6C02108:0.81
+  combined : R2=0.849 RMSE=6.019 MAE=4.321
+    6B03206:0.92 6B03270:0.84 6B03271:0.92 6C02057:0.67 6C02058:0.95 6C02059:0.69 6C02060:0.88 6C02107:0.96 6C02108:0.81
+cumulative endpoint MAPE: {'co2': 6.120442370257698, 'co': 10.080228425084503}
+ablation full {'full_co2': 0.594, 'full_co2_comb': 0.674, 'full_co': 0.838, 'full_co_comb': 0.849}
+ablation no_spectra {'no_spectra_co2': 0.579, 'no_spectra_co2_comb': 0.656, 'no_spectra_co': 0.817, 'no_spectra_co_comb': 0.839}
+ablation no_oxygen {'no_oxygen_co2': 0.087, 'no_oxygen_co2_comb': 0.585, 'no_oxygen_co': 0.377, 'no_oxygen_co_comb': 0.749}
+Q3 done 258.6264908313751
+
+=== make_figures.py ===
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:69: UserWarning: The figure layout has changed to tight
+  fig.tight_layout(rect=(0, 0.05, 1, 1))
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:350: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:98: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:122: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:194: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:225: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:253: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:290: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+/Users/refrigerator/Documents/APMCM/B2_apmcm26304436/code/make_figures.py:308: UserWarning: The figure layout has changed to tight
+  fig.tight_layout()
+figures done
+
+All results and figures reproduced.

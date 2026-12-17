@@ -1,0 +1,312 @@
+{
+  "numbers": [
+    {
+      "id": "q1_out_min",
+      "value": 0.25,
+      "display": "0.25%",
+      "source": "results/q1_stats.json",
+      "section": "Q1"
+    },
+    {
+      "id": "q1_out_max",
+      "value": 1.89,
+      "display": "1.89%",
+      "source": "results/q1_stats.json",
+      "section": "Q1"
+    },
+    {
+      "id": "q1_f1",
+      "value": 0.965,
+      "display": "0.965",
+      "source": "results/q1_stats.json",
+      "section": "Q1"
+    },
+    {
+      "id": "q1_recall_mean",
+      "value": 0.996,
+      "display": "0.996",
+      "source": "results/q1_stats.json",
+      "section": "Q1"
+    },
+    {
+      "id": "q1_r2_med",
+      "value": 0.993,
+      "display": "0.993",
+      "source": "results/q1_stats.json",
+      "section": "Q1"
+    },
+    {
+      "id": "q1_r2t_med",
+      "value": 0.977,
+      "display": "0.977",
+      "source": "results/q1_stats.json",
+      "section": "Q1"
+    },
+    {
+      "id": "q1_imp_med",
+      "value": 42.9,
+      "display": "42.9%",
+      "source": "results/q1_stats.json",
+      "section": "Q1"
+    },
+    {
+      "id": "q2_tau_co2",
+      "value": 24.5,
+      "display": "24.5",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_tau_co",
+      "value": 20.0,
+      "display": "20.0",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_beta_co2",
+      "value": -9.32,
+      "display": "-9.32",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_beta_co",
+      "value": -13.43,
+      "display": "-13.43",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_r_co2_cum",
+      "value": 0.996,
+      "display": "0.996",
+      "source": "results/q2/relationships.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_r_co_cum",
+      "value": 0.972,
+      "display": "0.972",
+      "source": "results/q2/relationships.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_slope_co2",
+      "value": 3.15,
+      "display": "3.15",
+      "source": "results/q2/relationships.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_slope_co",
+      "value": 6.44,
+      "display": "6.44",
+      "source": "results/q2/relationships.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_onset_co2",
+      "value": 42.0,
+      "display": "42.0",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_onset_co",
+      "value": 153.8,
+      "display": "153.8",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_onset_high_co2",
+      "value": 19.5,
+      "display": "19.5",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_onset_high_co",
+      "value": 72.0,
+      "display": "72.0",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_onset_gamma_co2",
+      "value": -1.195,
+      "display": "-1.195",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_onset_r2log_co2",
+      "value": 0.74,
+      "display": "0.740",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_onset_r2log_co",
+      "value": 0.629,
+      "display": "0.629",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_bin_low_co2",
+      "value": 45.5,
+      "display": "45.5",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q2_bin_mid_co2",
+      "value": 13.8,
+      "display": "13.8",
+      "source": "results/q2/delay_summary.json",
+      "section": "Q2"
+    },
+    {
+      "id": "q3_r2_co2",
+      "value": 0.674,
+      "display": "0.674",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_rmse_co2",
+      "value": 2.227,
+      "display": "2.227",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_mae_co2",
+      "value": 1.622,
+      "display": "1.622",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_r2_co",
+      "value": 0.849,
+      "display": "0.849",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_rmse_co",
+      "value": 6.02,
+      "display": "6.020",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_mae_co",
+      "value": 4.321,
+      "display": "4.321",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_pooled_co2",
+      "value": 0.72,
+      "display": "0.720",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_pooled_co",
+      "value": 0.864,
+      "display": "0.864",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_worst_co2",
+      "value": 0.3,
+      "display": "0.30",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_worst_co",
+      "value": 0.67,
+      "display": "0.67",
+      "source": "results/q3/loho_results.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_mape_co2",
+      "value": 6.12,
+      "display": "6.12%",
+      "source": "results/q3/cumulative_errors.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_mape_co",
+      "value": 10.08,
+      "display": "10.08%",
+      "source": "results/q3/cumulative_errors.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_abl_nospec_hgb_co2",
+      "value": 0.579,
+      "display": "0.579",
+      "source": "results/q3/ablations.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_abl_nospec_hgb_co",
+      "value": 0.817,
+      "display": "0.817",
+      "source": "results/q3/ablations.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_abl_nospec_comb_co2",
+      "value": 0.656,
+      "display": "0.656",
+      "source": "results/q3/ablations.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_abl_spectra_co2",
+      "value": 0.087,
+      "display": "0.087",
+      "source": "results/q3/ablations.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_abl_spectra_co",
+      "value": 0.377,
+      "display": "0.377",
+      "source": "results/q3/ablations.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_sens_delay_lo",
+      "value": 0.669,
+      "display": "0.669",
+      "source": "results/q3/sensitivity.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_sens_delay_hi",
+      "value": 0.676,
+      "display": "0.676",
+      "source": "results/q3/sensitivity.json",
+      "section": "Q3"
+    },
+    {
+      "id": "q3_sens_delay_co",
+      "value": 0.847,
+      "display": "0.847",
+      "source": "results/q3/sensitivity.json",
+      "section": "Q3"
+    }
+  ]
+}

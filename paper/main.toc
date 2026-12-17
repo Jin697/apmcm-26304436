@@ -1,0 +1,46 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Problem Restatement and Model Analysis}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Problem Restatement}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Model Analysis}{4}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Assumptions and Notation}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Assumptions}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Notation}{5}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Data Description and Preprocessing}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Dataset}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Exploratory observations}{6}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Models and Solutions}{7}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Problem 1: Spectral Outlier Removal and Continuous Reconstruction}{7}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Model}{7}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.2}Results}{8}{subsubsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.2}Problem 2: Continuous Signals, Oxygen--Gas Relations and Flow-Dependent Delay}{10}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Continuous reconstruction}{10}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Relations between cumulative oxygen and gas quantities}{11}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.3}Flow-dependent delay}{12}{subsubsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.3}Problem 3: Real-Time Flue-Gas Prediction from Flame Spectra}{14}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Delay alignment and features}{14}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}Models}{15}{subsubsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.3}Validation protocol}{15}{subsubsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.3.4}Results}{16}{subsubsection.5.3.4}%
+\contentsline {section}{\numberline {6}Model Validation}{18}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Error metrics}{18}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Validation by problem}{18}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Baseline and ablation evidence}{19}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Leakage and implementation checks}{19}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Sensitivity and Robustness Analysis}{20}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Q1: detector thresholds and smoothing}{20}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Q2: window length, threshold, filtering and onset fraction}{20}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Q3: delay, noise and blending}{20}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Model Evaluation: Strengths and Weaknesses}{21}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Strengths}{21}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Weaknesses and limitations}{22}{subsection.8.2}%
+\contentsline {section}{\numberline {9}Conclusion}{23}{section.9}%
+\contentsline {section}{References}{24}{section.9}%
+\contentsline {section}{Statement on AI Tool Usage}{24}{section.9}%
+\contentsline {section}{\numberline {A}Runtime Environment and Reproduction}{25}{appendix.A}%
+\contentsline {section}{\numberline {B}Source Code: Data Parsing and Orchestration}{25}{appendix.B}%
+\contentsline {section}{\numberline {C}Source Code: Data Utilities}{27}{appendix.C}%
+\contentsline {section}{\numberline {D}Source Code: Problem 1}{30}{appendix.D}%
+\contentsline {section}{\numberline {E}Source Code: Problem 2}{37}{appendix.E}%
+\contentsline {section}{\numberline {F}Source Code: Problem 3}{45}{appendix.F}%
+\contentsline {section}{\numberline {G}Source Code: Figures}{56}{appendix.G}%
+\contentsline {section}{\numberline {H}Supplementary Tables}{70}{appendix.H}%

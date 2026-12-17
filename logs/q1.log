@@ -1,0 +1,12 @@
+synthetic clean validation: precision 0.937, recall 0.995, F1 0.965
+6B03205: outliers 0.31% (sat 0.000%); NRMSE 11.7% (linear 644 -> cubic 562, 12.7% better); recall+100% 1.000; 2.1s
+6B03206: outliers 0.48% (sat 0.000%); NRMSE 19.3% (linear 1628 -> cubic 1306, 19.8% better); recall+100% 0.999; 1.9s
+6B03270: outliers 0.25% (sat 0.000%); NRMSE 29.3% (linear 1866 -> cubic 1718, 7.9% better); recall+100% 0.999; 1.9s
+6B03271: outliers 0.34% (sat 0.000%); NRMSE 16.7% (linear 2101 -> cubic 1054, 49.8% better); recall+100% 0.996; 1.9s
+6C02057: outliers 1.89% (sat 0.263%); NRMSE 46.7% (linear 3679 -> cubic 4399, -19.6% better); recall+100% 0.988; 1.3s
+6C02058: outliers 1.85% (sat 0.211%); NRMSE 39.5% (linear 4177 -> cubic 2814, 32.6% better); recall+100% 0.996; 2.0s
+6C02059: outliers 1.38% (sat 0.003%); NRMSE 0.3% (linear 3807 -> cubic 3739, 1.8% better); recall+100% 0.993; 2.3s
+6C02060: outliers 1.50% (sat 0.012%); NRMSE 35.4% (linear 4544 -> cubic 2977, 34.5% better); recall+100% 0.993; 2.0s
+6C02107: outliers 1.58% (sat 0.071%); NRMSE 5.6% (linear 4024 -> cubic 4225, -5.0% better); recall+100% 0.992; 2.1s
+6C02108: outliers 1.65% (sat 0.076%); NRMSE 29.7% (linear 2919 -> cubic 2710, 7.2% better); recall+100% 0.999; 2.1s
+Q1 done

@@ -1,0 +1,50 @@
+\section{Sensitivity and Robustness Analysis}
+\label{sec:sensitivity}
+
+\subsection{Q1: detector thresholds and smoothing}
+We scanned the temporal threshold $\kappa_t\in\{8,10,12\}$, the wavelength threshold $\kappa_\lambda\in\{6,8,10\}$ and the temporal window $w_t\in\{5,9,13\}$ on the synthetic grid with known injected spikes (27 runs). The $F_1$ ranges from 0.850 to 0.993, and the flagged fraction ranges from 0.494\% to 0.654\%. The chosen setting ($\kappa_t=10$, $\kappa_\lambda=8$, $w_t=9$) has $F_1=0.966$, within 0.027 of the best run and with a flagged fraction of 0.52\%. This is a threshold-selection scan, not an independent test set: the synthetic $F_1$ in Section~\ref{sec:q1} is therefore an optimistic, tuned value. The cubic reconstruction beats the linear baseline in every heat and every one of the 20 hold-out draws; the median RMSE improvement is 42.9\% (range 34.9--51.5\%).
+
+\subsection{Q2: window length, threshold, filtering and onset fraction}
+The delay regression was repeated with window lengths 120, 150 and 200 s and with fit thresholds $R^2_{\min}=0.2,0.3,0.4$. The median CO$_2$ delay is 24.5, 24.5 and 28.5 s, and the CO delay is 27.5, 20.0 and 19.0 s. The fixed-effects slope remains negative in all runs: for CO$_2$ it is $-13.3$, $-9.3$ and $-6.0$ s per (m$^3$/s); for CO it is $-11.1$, $-13.4$ and $-14.5$. The CO$_2$ 200 s confidence interval crosses zero, so the precise slope is less certain at long windows, but the sign is stable. Changing the fit threshold from 0.2 to 0.4 moves the CO$_2$ median by less than 0.5 s. The conclusion ``higher flow $\rightarrow$ shorter delay'' therefore holds for the CO$_2$ bins and the fitted slope; the CO bins themselves are non-monotone, as reported in Section~\ref{sec:q2}.
+
+The onset fraction was varied over $f\in\{0.02,0.05,0.10\}$. For CO$_2$ the normal-flow median is 55.0, 42.0 and 39.2 s and the high-flow value is 19.0, 19.5 and 21.5 s, a reduction of 65\%, 54\% and 45\%. For CO the corresponding normal values are 146.5, 153.8 and 171.0 s and the high-flow values 55.5, 72.0 and 88.0 s. The high-flow heat responds earlier at every fraction, so the qualitative conclusion does not depend on the 5\% choice. The fitted exponent changes with $f$ (from $-1.61$ at 0.02 to $-0.91$ at 0.10 for CO$_2$), which is why we report the fit as descriptive rather than as a physical constant.
+
+\subsection{Q3: delay, noise and blending}
+The main model was evaluated with the delay multiplied by 0.8, 1.0 and 1.2 and with 0.5\%, 1\% and 2\% multiplicative feature noise. Table~\ref{tab:sens} and Figure~\ref{fig:q3sens} summarise the results. The CO$_2$ $R^2$ is 0.669, 0.674 and 0.676 for the three delay scales; the CO score is 0.847, 0.849 and 0.848. The model is therefore insensitive to a $\pm20\%$ delay change; this is a robustness sweep, not a calibrated uncertainty interval (the Q2 known-shift bias is larger). Feature noise up to 2\% changes the scores by less than 0.002 because band averaging and the 128-band shape representation suppress independent noise.
+
+The blend weight was scanned from 0 (mean profile only) to 1 (HGB only). Both targets are maximised at $w=0.5$: CO$_2$ reaches 0.674 (0.672 at $w=0.25$, 0.648 at $w=0.75$), and CO reaches 0.849 (0.842 at $w=0.25$, 0.847 at $w=0.75$). The fixed $w=0.5$ is therefore the optimum of the scanned grid, not an arbitrary compromise.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Q3 sensitivity of the LOHO mean $R^2$.}
+\label{tab:sens}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Setting & CO$_2$ $R^2$ & CO $R^2$ \\
+\midrule
+Delay $\times0.8$ & 0.669 & 0.847 \\
+Delay $\times1.0$ & 0.674 & 0.849 \\
+Delay $\times1.2$ & 0.676 & 0.848 \\
+Feature noise 0.5\% & 0.675 & 0.848 \\
+Feature noise 1\% & 0.674 & 0.849 \\
+Feature noise 2\% & 0.674 & 0.848 \\
+Blend $w=0$ (mean only) & 0.643 & 0.827 \\
+Blend $w=0.25$ & 0.672 & 0.842 \\
+Blend $w=0.5$ (main) & 0.674 & 0.849 \\
+Blend $w=0.75$ & 0.648 & 0.847 \\
+Blend $w=1$ (HGB only) & 0.594 & 0.838 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_q3_sens.pdf}
+\caption{Q3 sensitivity: (a) LOHO $R^2$ versus HGB blend weight; (b) delay scale (solid) and feature-noise level (dashed) sweeps. The chosen operating point is marked by the dashed vertical line in (a).}
+\label{fig:q3sens}
+\end{figure}
+
+Across the three problems, the conclusions that remain stable are: the outlier fraction is below 2\% and the cubic reconstruction improves on linear interpolation in every heat; cumulative emissions co-evolve strongly with cumulative oxygen; both delay measures shorten in the high-flow heat, and the windowed fixed-effects slope is negative; and the combined model improves both targets over the mean-profile prior. The main boundaries of validity are the unlabeled heat, the short high-flow heat (CO$_2$ $R^2=0.30$), the non-monotone CO high-flow bins, the wide bootstrap interval of the onset-law exponent, and the biased absolute windowed delay. These are stated as limitations rather than guaranteed accuracy.
+
+\aiassist{AI drafted the sensitivity code and tables; the team verified the scan ranges and rewrote the conclusion about the stable and unstable settings.}{1}

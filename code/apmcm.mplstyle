@@ -1,0 +1,50 @@
+# 亚太杯论文图表样式：清晰、色盲友好、适合灰度打印
+figure.dpi: 120
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.05
+figure.figsize: 6.4, 3.8
+figure.constrained_layout.use: True
+
+font.family: DejaVu Sans
+font.size: 9
+axes.titlesize: 10
+axes.labelsize: 9
+xtick.labelsize: 8
+ytick.labelsize: 8
+legend.fontsize: 8
+
+axes.spines.top: False
+axes.spines.right: False
+axes.axisbelow: True
+axes.grid: True
+axes.grid.axis: y
+grid.color: "#cccccc"
+grid.linewidth: 0.5
+grid.alpha: 0.6
+grid.linestyle: "-"
+
+# 色板在 plot_helpers.use_style() 中通过 plt.cycler 设置（mplstyle 解析器对 cycler 支持不稳定）
+lines.linewidth: 1.6
+lines.markersize: 4
+lines.markeredgewidth: 0.8
+errorbar.capsize: 2.5
+
+legend.frameon: False
+legend.handlelength: 2.0
+legend.borderaxespad: 0.5
+
+text.usetex: False
+mathtext.fontset: dejavusans
+axes.unicode_minus: False
+pdf.fonttype: 42
+ps.fonttype: 42
+
+xtick.direction: out
+ytick.direction: out
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+xtick.major.size: 3
+ytick.major.size: 3
+
+image.cmap: viridis

@@ -1,0 +1,329 @@
+\section{Models and Solutions}
+\label{sec:models}
+
+\subsection{Problem 1: Spectral Outlier Removal and Continuous Reconstruction}
+\label{sec:q1}
+
+\subsubsection{Model}
+Let $I_{ij}$ be the intensity at time $t_i$ and wavelength $\lambda_j$. The saturation set is
+\begin{equation}
+\mathcal S=\{(i,j): I_{ij}\ge 65534\}.
+\end{equation}
+For the temporal test, the local median $m_{ij}$ is computed over a window of $2k_t+1$ samples, and the robust scale is estimated for each wavelength over the whole heat:
+\begin{equation}
+m_{ij}=\operatorname*{median}_{|s|\le k_t}I_{i+s,j},\qquad
+\sigma_{j}=1.4826\operatorname*{median}_{i}|I_{ij}-m_{ij}|.
+\end{equation}
+and a sample is a temporal spike when
+\begin{equation}
+\begin{aligned}
+&|I_{ij}-m_{ij}|>\kappa_t\sigma_{j},\qquad |I_{ij}-m_{ij}|>0.5\,m_{ij},\\
+&|I_{i-1,j}-m_{ij}|<0.5|I_{ij}-m_{ij}|,\qquad
+|I_{i+1,j}-m_{ij}|<0.5|I_{ij}-m_{ij}|.
+\end{aligned}
+\label{eq:temp}
+\end{equation}
+The last two conditions require the point to be isolated in time, so a genuine flame-level change is not removed. The wavelength test uses the analogous construction along $\lambda$ with window $2k_\lambda+1$, a per-row scale $\sigma_i$, threshold $\kappa_\lambda$, and a two-neighbour isolation condition. We set $k_t=4$, $k_\lambda=2$, $\kappa_t=10$, $\kappa_\lambda=8$. The union $\mathcal O$ is repaired by cubic interpolation along time:
+\begin{equation}
+\tilde I_{ij}=\mathcal C_t\{I_{i'j}:(i',j)\notin\mathcal O\}(t_i),
+\end{equation}
+with the mean of the valid samples as fallback for columns with fewer than four valid samples.
+
+The cleaned grid is denoised by a $7\times5$ median pre-filter followed by a separable Savitzky--Golay filter \cite{savitzky1964}; the robust-scale construction follows the Hampel principle \cite{hampel1974}.
+\begin{equation}
+\tilde I=\mathrm{SG}_{9,3}\Big[\mathrm{SG}_{9,3}\big[\mathrm{Med}_{7\times5}[\tilde I]\big]\Big],
+\end{equation}
+The median pre-filter removes residual isolated hot pixels and short frame-level dropouts. It is essential for numerical stability: a cubic SG polynomial fitted to a repaired sharp line can undershoot by thousands of counts, and clipping that undershoot at zero creates thin zero walls in the reconstructed surface. The 7-row (3.5 s) median window suppresses one-to-three-frame dropouts, while the 5-pixel (about 1.9 nm) wavelength window preserves ridges wider than the window. Any remaining numerical zero is replaced by its local $7\times7$ median; raw intensities exceed about 90 counts, so values below one count are artefacts. This correction affects less than 0.05\% of samples and removes the last zero walls.
+and the continuous surface is the tensor-product cubic spline
+\begin{equation}
+\hat S(t,\lambda)=\sum_{a}\sum_{b}c_{ab}B_a(t)B_b(\lambda),
+\end{equation}
+where $B_a$ and $B_b$ are cubic B-spline bases and the coefficients interpolate the denoised grid. The surface is fitted on 160 time and 256 wavelength knots and evaluated on a 180 $\times$ 240 grid for plotting; wavelengths outside 430--930 nm are omitted from the figures to avoid edge artefacts. The figures below are therefore continuous spline surfaces, not polygonal interpolations of the raw grid.
+
+\subsubsection{Results}
+Table~\ref{tab:q1} reports the detected fractions and the reconstruction quality. The flagged fraction ranges from 0.25\% to 1.89\%; saturation is concentrated in the 6C group. On a synthetic grid with known injected spikes ($n=1000$, amplitudes 50--100\%), the detector obtains precision 0.937, recall 0.995 and $F_1=0.965$. On the real repaired grids, injecting 1500 additional spikes and rerunning the detector recovers 0.987--1.000 of the 100\% spikes (mean 0.996), so the detector is not tied to the synthetic pattern.
+
+The blocked hold-out experiment removes eight six-sample blocks from each cleaned grid and reconstructs them by cubic interpolation. A single random block placement is noisy, so we repeat the draw 20 times with fixed seeds and report medians with interquartile ranges. The cross-grid $R^2$ is 0.978--0.997 (median 0.993), and the stricter per-wavelength temporal $R^2$ is 0.928--0.993 (median 0.977). The cubic spline reduces the RMSE relative to linear interpolation by 34.9--51.5\% in every heat (median 42.9\%); no heat favours linear interpolation. The NRMSE is 5.2--14.8\%. The short high-flow heat 6C02057 has the lowest temporal score (0.928); the remaining variation is dominated by steep flame transitions. These scores are higher than the earlier single-draw results because the median pre-filter removes residual pixel noise that made the cleaned grid locally unpredictable. The hold-out therefore measures interpolation fidelity to the cleaned surface, not raw sensor noise; the independent spike-injection recall is the check on outlier removal.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Q1: detected outliers, hold-out reconstruction and synthetic-injection recall. $R^2$ and $R^2_t$ are medians over 20 blocked hold-out draws; ``RMSE impr.'' is the median reduction of cubic versus linear interpolation; recall is the fraction of 100\% injected spikes recovered.}
+\label{tab:q1}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Heat & $N$ & Saturation & Outliers & $R^2$ & $R^2_t$ & RMSE impr. & Recall \\
+\midrule
+6B03205 & 1479 & 0.000\% & 0.31\% & 0.997 & 0.993 & 45.0\% & 1.000 \\
+6B03206 & 1311 & 0.000\% & 0.48\% & 0.994 & 0.985 & 47.4\% & 0.999 \\
+6B03270 & 1413 & 0.000\% & 0.25\% & 0.996 & 0.984 & 51.5\% & 0.999 \\
+6B03271 & 1420 & 0.000\% & 0.34\% & 0.996 & 0.983 & 41.0\% & 0.996 \\
+6C02057 & 775 & 0.263\% & 1.89\% & 0.986 & 0.928 & 34.9\% & 0.987 \\
+6C02058 & 1343 & 0.211\% & 1.85\% & 0.978 & 0.952 & 42.9\% & 0.996 \\
+6C02059 & 1555 & 0.003\% & 1.38\% & 0.994 & 0.982 & 39.2\% & 0.993 \\
+6C02060 & 1373 & 0.012\% & 1.50\% & 0.994 & 0.972 & 44.3\% & 0.994 \\
+6C02107 & 1459 & 0.071\% & 1.58\% & 0.989 & 0.947 & 39.8\% & 0.993 \\
+6C02108 & 1461 & 0.076\% & 1.65\% & 0.995 & 0.972 & 34.9\% & 0.999 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:q1_val} summarises the detected fractions and reconstruction scores; the dashed line marks perfect reconstruction. Figure~\ref{fig:q1_3d} displays all ten reconstructed surfaces on one common intensity scale. Panels keep each heat's measured time span, so the short high-flow heat is not stretched. The surfaces are continuous in both directions, and the saturated patches and the earlier zero walls no longer appear. A narrow low-intensity notch remains in 6C02060 near $t\approx420$ s; it is a residual detector dropout and is visible as a local dip rather than a zero wall. The spectra show a broad continuum whose level changes during the blow and several narrow emission ridges that persist in time; these ridges are preserved because the wavelength filter only removes isolated single-pixel spikes and the median pre-filter is applied across a five-pixel wavelength window.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_q1_3d.pdf}
+\caption{Reconstructed continuous spectra (log(1+intensity)) of all ten heats on a common colour scale. Each panel is a tensor-product cubic spline surface fitted to the cleaned median/SG grid; wavelengths outside 430--930 nm are cropped to avoid edge artefacts. The time axis is the measured span for each heat.}
+\label{fig:q1_3d}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{../figures/fig_q1_validation.pdf}
+\caption{Q1 diagnostics: (a) flagged outlier fraction per heat; (b) blocked hold-out reconstruction $R^2$ over all held-out points and the median per-wavelength temporal $R^2$. The dashed and dotted lines mark 1 and 0.}
+\label{fig:q1_val}
+\end{figure}
+
+\aiassist{AI assisted with the code draft for the two-domain detector, the median/SG denoiser, the spline reconstruction and the repeated validation script. The team checked the detector thresholds, the median window size, the temporal $R^2$ metric and the hold-out protocol, and rewrote this interpretation.}{1}
+
+\subsection{Problem 2: Continuous Signals, Oxygen--Gas Relations and Flow-Dependent Delay}
+\label{sec:q2}
+
+\subsubsection{Continuous reconstruction}
+Cumulative oxygen is first made monotone by isotonic regression:
+\begin{equation}
+V^{\mathrm{iso}}=\arg\min_{u_1\le\cdots\le u_N}\sum_{i=1}^{N}(u_i-V_i)^2.
+\end{equation}
+A Savitzky--Golay derivative with a 31-sample window and a quadratic polynomial gives the flow
+\begin{equation}
+q(t)=\max\left(0,\frac{\mathrm d}{\mathrm dt}\mathrm{SG}_{31,2}[V^{\mathrm{iso}}](t)\right).
+\label{eq:flow}
+\end{equation}
+The 31-sample (15.5 s) window is long enough to average the quantization of the cumulative counter but short enough to keep the multi-second lance oscillations. Each gas channel is clipped at zero, Hampel-cleaned with a 9-sample window and $\kappa=4$, and smoothed by $\mathrm{SG}_{11,3}$. The cumulative emissions follow from trapezoidal integration:
+\begin{equation}
+E_g(t_k)=\Delta t\left[\frac{q_g(t_0)}{2}+\sum_{i=1}^{k-1}q_g(t_i)+\frac{q_g(t_k)}{2}\right].
+\end{equation}
+
+Figure~\ref{fig:q2_curves} shows the six continuous curves for heat 6B03206. The lance flow starts near 2.3 m$^3$/s, rises to about 4.7 m$^3$/s, and then oscillates between 4.5 and 7.5 m$^3$/s. CO$_2$ rises to a broad peak of about 24 m$^3$/s and then declines; CO rises later and stays at 40--50 m$^3$/s. Figure~\ref{fig:q2_grid} repeats the flow and gas trends for all ten heats; the missing gas channel of 6B03205 is marked.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_q2_curves.pdf}
+\caption{Continuous oxygen and flue-gas signals for heat 6B03206: lance flow, cumulative oxygen, CO$_2$ flow, CO flow and the two cumulative emissions.}
+\label{fig:q2_curves}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_q2_grid.pdf}
+\caption{Continuous lance flow (left axis, blue) and CO$_2$/CO flows (right axis) for all ten heats. Attachment 1 has no usable gas labels.}
+\label{fig:q2_grid}
+\end{figure}
+
+\subsubsection{Relations between cumulative oxygen and gas quantities}
+Table~\ref{tab:q2rel} reports the linear relation $E_g=a_gV+b_g$ and the correlations. The cumulative emissions are almost perfectly explained by cumulative oxygen: the median $R^2$ is 0.993 for CO$_2$ and 0.945 for CO, with correlations 0.996 and 0.972. The median slopes are 3.15 m$^3$ CO$_2$ per m$^3$ O$_2$ and 6.44 m$^3$ CO per m$^3$ O$_2$. These effective ratios are not stoichiometric ratios; the analyzer normalization cannot be verified from the attachments, so we interpret the slopes as empirical process coefficients rather than as a gas-composition reconstruction. The regressions are not proportional: the median intercept is $-237$ m$^3$ for CO$_2$ and $-3337$ m$^3$ for CO, and the end ratios are 2.90 and 5.62. Two monotone cumulative series are correlated by construction, so the high $R^2$ should be read as a description of co-evolution, not as evidence that instantaneous gas flow is a fixed multiple of oxygen flow.
+
+The instantaneous gas flows behave differently. Cumulative oxygen correlates weakly with the instantaneous CO$_2$ flow (median $r=0.083$) but strongly with the instantaneous CO flow (median 0.882). This is consistent with the decarburization sequence: early oxygen produces CO$_2$, whereas late oxygen produces CO, so CO tracks the cumulative oxygen supply more closely over the whole heat. The high-flow heat 6C02057 has the smallest slopes (1.44 and 3.54), which reflects its shorter, more CO$_2$-rich blow.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Q2: cumulative-emission regressions and instantaneous correlations. $\bar q$ is the mean active lance flow; slopes are m$^3$ gas per m$^3$ O$_2$.}
+\label{tab:q2rel}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Heat & $\bar q$ & $E_{\mathrm{CO_2}}$ slope & $R^2$ & $E_{\mathrm{CO}}$ slope & $R^2$ & $r(V,q_{\mathrm{CO}})$ \\
+\midrule
+6B03206 & 5.07 & 3.15 & 0.985 & 5.34 & 0.917 & 0.88 \\
+6B03270 & 4.72 & 3.43 & 0.986 & 7.39 & 0.935 & 0.93 \\
+6B03271 & 4.83 & 3.34 & 0.983 & 5.83 & 0.918 & 0.87 \\
+6C02057 & 9.11 & 1.44 & 0.990 & 3.54 & 0.969 & 0.63 \\
+6C02058 & 4.97 & 2.65 & 0.993 & 6.46 & 0.945 & 0.88 \\
+6C02059 & 4.63 & 3.03 & 0.993 & 6.44 & 0.949 & 0.54 \\
+6C02060 & 4.82 & 2.91 & 0.997 & 6.94 & 0.956 & 0.84 \\
+6C02107 & 4.68 & 3.43 & 0.997 & 6.59 & 0.952 & 0.90 \\
+6C02108 & 4.78 & 3.19 & 0.996 & 5.75 & 0.933 & 0.91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Flow-dependent delay}
+A raw cross-correlation between $q$ and $q_g$ is dominated by the slow process trend: both signals rise and fall over hundreds of seconds, and the correlation stays high for many lags. To isolate the delay, we use a local time-varying-gain model in a 150 s window:
+\begin{equation}
+q_g(t)=\eta(t)\,q(t-\tau)+\varepsilon(t),\qquad
+\eta(t)=a_0+a_1t'+a_2t'^2,
+\label{eq:delayfit}
+\end{equation}
+where $t'$ is the centred and scaled time within the window. For a grid of $\tau\in[0,60]$ s we fit the linear coefficients of $\eta$ by least squares and keep the $\tau$ that maximises $R^2$; windows with $R^2<0.3$ are discarded. The quadratic gain absorbs the slow change of combustion efficiency, so the remaining fit is driven by the fast lance-flow oscillations. We then pool all windows and estimate
+\begin{equation}
+\tau_{ij}=\alpha_{h(i)}+\beta\,\bar q_{ij}+u_{ij},
+\label{eq:fixed}
+\end{equation}
+where $\alpha_h$ is a heat fixed effect and $\bar q_{ij}$ is the window mean flow; the cluster bootstrap resamples heats to obtain a 95\% confidence interval for $\beta$.
+
+The windowed estimator gives a pooled median of 24.5 s for CO$_2$ and 20.0 s for CO. The fixed-effects slope is $-9.32$ s per (m$^3$/s) for CO$_2$ with 95\% CI $[-14.3,-2.3]$, and $-13.43$ s per (m$^3$/s) for CO with CI $[-19.7,-4.2]$; both exclude zero. The CO$_2$ binned medians are non-increasing: 45.5 s at the lowest flow, 23.8 s at 4.5--5.0 m$^3$/s, 13.8 s at 5.0--5.5 m$^3$/s, and 0 s in the two high-flow bins. The CO bins are 37.8, 23.2, 9.5, 30.0 and 19.0 s; the 30.0 s bin breaks monotonicity, so the CO evidence is weaker even though its fixed-effects slope is negative. The zero high-flow CO$_2$ bins are a censoring effect: the estimator searches $\tau\ge0$ and the unconstrained quadratic gain can absorb a lag when the gas signal is smooth. They are lower bounds, not physical zero delays. For $q>5.5$ m$^3$/s, heat 6C02057 supplies most of the windows; only the $q\ge7$ bin is entirely from that heat, so the highest-flow bins are extrapolations across heats.
+
+Because a single absolute windowed lag is not identifiable from a smooth gas record, we add an operationally defined response delay. Let $t_V(f)$ and $t_E(f)$ be the first times at which cumulative oxygen and cumulative emission reach a fraction $f$ of their final ranges,
+\begin{equation}
+\tau_{\mathrm{on}}(f)=t_E(f)-t_V(f),\qquad
+t_Y(f)=\min\{t: Y(t)\ge Y(0)+f[Y(T)-Y(0)]\},
+\label{eq:onset}
+\end{equation}
+with $Y\in\{V,E_g\}$. We use $f=0.05$ as the primary definition; $f=0.02$ and $f=0.10$ are sensitivity checks. At normal flow ($q<6.5$ m$^3$/s) the median onset delay is 42.0 s for CO$_2$ and 153.8 s for CO; in the high-flow heat it falls to 19.5 s and 72.0 s, a reduction of 54\% and 53\%. A power-law fit $\tau_{\mathrm{on}}=Aq^{-\gamma}$ over the nine labelled heats gives $A=279$, $\gamma=-1.195$, $R^2_{\log}=0.740$ for CO$_2$ and $A=1043$, $\gamma=-1.196$, $R^2_{\log}=0.629$ for CO. The heat-level bootstrap interval for $\gamma$ is wide (e.g., $[-4.0,3.3]$ for CO$_2$) because only one heat lies at the high-flow end; the fit is a descriptive summary, not a validated physical law. Table~\ref{tab:delay} lists the per-heat values and Figure~\ref{fig:delay} shows both estimators.
+
+The two estimators answer different questions. The windowed lag follows the fast lance oscillations and gives a low, bias-prone absolute value; the known-shift test moves individual estimates by $-24.5$ to $+37.0$ s, so we use it mainly for the sign of the flow effect. The onset delay is reproducible and interpretable as the time before the gas record responds, but it includes transport, mixing and the finite analyzer response. The CO onset is dominated by the slow build-up of CO in the bath rather than by transport; the CO$_2$ onset is the more transport-like measure. Both shorten with flow. The windowed fixed-effects regression provides the stronger statistical test of the sign because it uses within-heat flow variation, while the onset comparison quantifies the operational delay.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Q2: response-onset and windowed delays per heat. $\tau_{\mathrm{on}}$ uses $f=0.05$; $\tau_{\mathrm{win}}$ is the per-heat median windowed lag. All values in seconds. The last two rows summarise the normal-flow onset median and the pooled window median.}
+\label{tab:delay}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Heat & $\bar q$ (m$^3$/s) & $\tau_{\mathrm{on}}$ CO$_2$ & $\tau_{\mathrm{on}}$ CO & $\tau_{\mathrm{win}}$ CO$_2$ & $\tau_{\mathrm{win}}$ CO \\
+\midrule
+6B03206 & 5.07 & 55.0 & 204.0 & 19.8 & 30.5 \\
+6B03270 & 4.72 & 50.5 & 173.5 & 37.0 & 23.8 \\
+6B03271 & 4.83 & 44.0 & 218.0 & 28.0 & 5.0 \\
+6C02057 & 9.11 & 19.5 & 72.0 & 0.0 & 19.0 \\
+6C02058 & 4.97 & 34.0 & 136.5 & 29.3 & 7.0 \\
+6C02059 & 4.63 & 40.5 & 161.0 & 6.0 & 7.5 \\
+6C02060 & 4.82 & 38.0 & 129.5 & 22.8 & 30.0 \\
+6C02107 & 4.68 & 41.0 & 133.5 & 23.0 & 27.5 \\
+6C02108 & 4.78 & 43.0 & 146.5 & 21.0 & 37.5 \\
+\midrule
+Normal-flow onset median & -- & 42.0 & 153.8 & -- & -- \\
+Pooled window median & -- & -- & -- & 24.5 & 20.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_q2_delay.pdf}
+\caption{Delay versus lance flow. (a) Response-onset delay at $f=5\%$ with the descriptive power-law fit; the high-flow heat is labelled. (b) Windowed cross-correlation estimates and flow-binned medians; the zero high-flow bins are censored lower bounds. (c) Known-shift validation of the windowed estimator: the difference between the estimated and injected delay. The windowed absolute level is biased, whereas the onset measure is reproducible.}
+\label{fig:delay}
+\end{figure}
+
+\aiassist{AI drafted the time-varying-gain delay code, the onset-delay estimator, the fixed-effects regression and the bootstrap. The team checked the lag and onset definitions, the censoring at zero, the onset-fraction sensitivity, the known-shift bias range, and rewrote the caveats about absolute delay and the non-monotone CO bins.}{1}
+
+\subsection{Problem 3: Real-Time Flue-Gas Prediction from Flame Spectra}
+\label{sec:q3}
+
+\subsubsection{Delay alignment and features}
+For gas $g$, a target measured at time $t$ is paired with the spectral state at $t-\tau_g(q(t))$, because the analyzer at $t$ sees gas produced by an earlier bath state. We use the Q2 delay regression, with a knee that avoids extrapolating below the measured normal-flow regime:
+\begin{equation}
+\tau_g(q)=\operatorname{clip}\left(\tau_{\mathrm{ref},g}+\beta_g\max(q-6,0),\,5,\,60\right),
+\label{eq:taucurve}
+\end{equation}
+where $\tau_{\mathrm{ref},\mathrm{CO2}}=24.5$ s, $\tau_{\mathrm{ref},\mathrm{CO}}=20.0$ s, and $\beta$ is the Q2 fixed-effects slope. At normal flow ($q\le6$) the delay is the estimated median; at the much higher flow of heat 6C02057 the delay is shortened, as Q2 indicates. We floor the delay at 5 s because the Q2 zero bins are censored lower bounds, not physical zero-delay transport. We use the windowed regression for alignment rather than the onset power law because the windowed parameters are re-estimated inside each fold and do not extrapolate a law fitted without the test heat to an unseen high-flow regime; the onset law is an operational summary, not an alignment model.
+
+The spectra are interpolated to 1024 common wavelengths and averaged into 128 bands. The band vector is normalised by its own mean to obtain a shape vector $s(t)\in\mathbb R^{128}$, which removes the absolute brightness scale. The features are:
+\begin{itemize}[leftmargin=*]
+  \item the 128 shape values and the log total intensity $\ell(t)=\log(1+\bar I(t))$;
+  \item 20 PCA scores of the shape (PCA fitted on training heats only) \cite{jolliffe2016};
+  \item the score differences over 2, 5 and 10 s, and causal rolling means over 15 and 30 s;
+  \item current lance flow $q$, cumulative oxygen $V$ and elapsed time $t$.
+\end{itemize}
+The HGB and ridge features contain no full-heat descriptors. Heat-level descriptors used only for the similarity/group weights are computed from the first 60 s (mean flow, early cumulative oxygen, early flow CV, plant group and early intensity statistics); they are available after 60 s, and all reported metrics are evaluated on targets with $t\ge60$ s. The delay parameters $\tau_{\mathrm{ref}}$ and $\beta$ are re-estimated inside each LOHO fold from the training heats' Q2 delay windows, so the held-out heat's gas record does not enter its own alignment. The progress variable for the profile models is $u=V/3400$, where 3400 m$^3$ is a fixed nominal endpoint taken from the training heats; it does not use the test heat's final time.
+
+\subsubsection{Models}
+\textbf{B0: mean profile.} A 30-bin average of gas versus the progress variable $u=V/3400$ over the training heats. It is a strong prior because the ten heats follow a similar blow pattern.
+
+\textbf{B1: ridge on a small feature set.} A ridge regression \cite{hastie2009esl} on three PCA scores, $\ell$, $q$, $V$ and $t$, fitted to the residual of the mean profile. This provides a stable linear baseline; a ridge on all raw bands is badly extrapolated by the high-flow heat and is not used.
+
+\textbf{B2: global gradient boosting.} A histogram-based gradient-boosting regressor (HGB) \cite{friedman2001} with 200 fixed iterations, learning rate 0.08, 31 leaves and $L_2$ regularisation 1.0. It maps the full feature vector to $q_g$.
+
+\textbf{B3: similarity-weighted per-heat profiles.} Each training heat contributes its own gas profile. For a test heat with descriptor vector $d$, the weights are
+\begin{equation}
+w_k=\frac{\exp(-\|d-d_k\|^2/2h^2)}{\sum_{j}\exp(-\|d-d_j\|^2/2h^2)},\qquad h=1,
+\end{equation}
+with descriptors standardised on the training heats. The prediction is $\sum_k w_k\,\pi_k(t)$, where $\pi_k$ is heat $k$'s profile. This is the per-heat combination requested by the problem.
+
+\textbf{B4: group model.} A two-cluster $k$-means on the same descriptors, with a cluster-mean profile for the test heat's cluster. This is the by-group combination.
+
+\textbf{M: combined model.} The main predictor is
+\begin{equation}
+\hat y(t)=0.5\,\hat y_{\mathrm{HGB}}(t)+0.5\,\hat y_{\mathrm{B0}}(t).
+\end{equation}
+The weight 0.5 was fixed from a pilot run before the final LOHO evaluation and is examined in Section~\ref{sec:sensitivity}; it hedges the boosting model with the robust mean profile. B3 and B4 are reported as alternative whole/group combinations: M itself is trained on all available heats as a whole, which is the ``as a whole'' option in the problem statement.
+
+\subsubsection{Validation protocol}
+For each labelled heat, we hold it out, fit PCA, standardisation, clustering, all profiles, the delay parameters and all model parameters on the other eight heats, and predict the held-out heat. This leaves nine folds and no target leakage. We report $R^2$, RMSE and MAE per heat, plus the mean over heats. A random within-heat split is not used as evidence because adjacent spectra are highly correlated.
+
+\subsubsection{Results}
+Table~\ref{tab:q3} reports the per-heat LOHO $R^2$ and Table~\ref{tab:q3models} the aggregate metrics. The combined model attains $R^2=0.674$ (mean $\pm$ s.d. over heats: $0.674\pm0.160$), RMSE 2.227 m$^3$/s and MAE 1.622 m$^3$/s for CO$_2$, and $R^2=0.849$ ($0.849\pm0.101$), RMSE 6.020 m$^3$/s and MAE 4.321 m$^3$/s for CO. All nine labelled heats have positive $R^2$; the worst cases are 0.30 for CO$_2$ (6C02057) and 0.67 for CO (6C02057). Pooled over all held-out points, the combined model reaches $R^2=0.720$ for CO$_2$ and 0.864 for CO. The combined model improves the CO$_2$ score over both HGB (0.594) and the mean profile (0.643), and improves the CO score over both (0.838 and 0.827).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Q3: leave-one-heat-out $R^2$ for the mean profile, global HGB and the combined model.}
+\label{tab:q3}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Heat & CO$_2$ mean & CO$_2$ HGB & CO$_2$ comb. & CO mean & CO HGB & CO comb. \\
+\midrule
+6B03206 & 0.778 & 0.761 & 0.790 & 0.920 & 0.905 & 0.923 \\
+6B03270 & 0.822 & 0.784 & 0.835 & 0.833 & 0.815 & 0.837 \\
+6B03271 & 0.773 & 0.710 & 0.766 & 0.918 & 0.862 & 0.915 \\
+6C02057 & 0.050 & 0.270 & 0.298 & 0.506 & 0.767 & 0.669 \\
+6C02058 & 0.692 & 0.571 & 0.721 & 0.961 & 0.923 & 0.950 \\
+6C02059 & 0.595 & 0.524 & 0.570 & 0.671 & 0.700 & 0.693 \\
+6C02060 & 0.758 & 0.658 & 0.734 & 0.880 & 0.871 & 0.883 \\
+6C02107 & 0.508 & 0.529 & 0.562 & 0.942 & 0.922 & 0.958 \\
+6C02108 & 0.812 & 0.541 & 0.788 & 0.807 & 0.774 & 0.810 \\
+\midrule
+Mean & 0.643 & 0.594 & 0.674 & 0.827 & 0.838 & 0.849 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Q3: aggregate LOHO metrics (mean over the nine heats). RMSE and MAE are in m$^3$/s.}
+\label{tab:q3models}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{CO$_2$} & \multicolumn{3}{c}{CO} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & $R^2$ & RMSE & MAE & $R^2$ & RMSE & MAE \\
+\midrule
+Mean profile B0 & 0.643 & 2.288 & 1.681 & 0.827 & 6.271 & 4.494 \\
+Ridge B1 & 0.533 & 2.495 & 1.901 & 0.802 & 6.711 & 4.902 \\
+Global HGB B2 & 0.594 & 2.496 & 1.802 & 0.838 & 6.488 & 4.698 \\
+Per-heat ensemble B3 & 0.525 & 2.510 & 1.835 & 0.789 & 6.660 & 4.936 \\
+Group model B4 & 0.575 & 2.401 & 1.744 & 0.761 & 6.854 & 5.018 \\
+Combined M & \textbf{0.674} & \textbf{2.227} & \textbf{1.622} & \textbf{0.849} & \textbf{6.020} & \textbf{4.321} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:q3pred} compares measured and predicted curves for three heats, including the difficult high-flow heat. The model captures the initial rise, the CO$_2$ peak and the late CO plateau. It does not reproduce every short fluctuation, especially near blow end, because those fluctuations are not predictable from the smooth spectral shape and are also partly sensor noise. Figure~\ref{fig:q3r2} shows the per-heat $R^2$ bars, and Figure~\ref{fig:q3heat1} gives the predictions for Attachment 1, for which no gas labels exist.
+
+The integrated emission errors over the evaluated window (targets from $t=60$ s) are 6.12\% for CO$_2$ and 10.08\% for CO. This is a descriptive error, not a validated control-grade threshold; cumulative emission is less sensitive to timing jitter than the instantaneous flow, which is why its relative error is modest even when individual peaks are imperfect.
+
+Ablations clarify the role of the two modalities. Removing spectral features changes the HGB $R^2$ from 0.594 to 0.579 for CO$_2$ and from 0.838 to 0.817 for CO; in the combined model the corresponding change is 0.674 to 0.656 for CO$_2$ and 0.849 to 0.839 for CO. Spectral shape therefore adds a consistent complement to both targets, with a larger gain for CO$_2$ (0.018) than for CO (0.010). A spectra-only HGB (no $q$, $V$, $t$ and no heat descriptors) reaches 0.087 for CO$_2$ and 0.377 for CO. The flame spectrum is informative but not sufficient on its own; oxygen supply remains the dominant driver, and the dual-modal design is justified as a complement rather than a replacement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_q3_pred.pdf}
+\caption{Q3: measured (black) and predicted (colour) CO$_2$ (top) and CO (bottom) for a typical heat, the short high-flow heat and a high-accuracy heat. Predictions are from the combined model under LOHO.}
+\label{fig:q3pred}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_q3_r2.pdf}
+\caption{Q3: per-heat LOHO $R^2$ for the mean profile, ridge, global HGB and combined model.}
+\label{fig:q3r2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{../figures/fig_q3_heat1.pdf}
+\caption{Q3: predicted CO$_2$ and CO for heat 6B03205, whose gas columns are missing. The combined prediction is the final model trained on all nine labelled heats; no accuracy score can be computed.}
+\label{fig:q3heat1}
+\end{figure}
+
+\aiassist{AI drafted the feature set, model comparison and LOHO code. The team removed non-causal full-heat descriptors and endpoint-normalised time, moved delay fitting inside each fold, rejected an unstable all-band ridge baseline, and rewrote the interpretation of the difficult heat and the target-dependent modality ablation.}{1}

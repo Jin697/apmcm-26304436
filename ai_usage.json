@@ -1,0 +1,96 @@
+{
+  "team": "apmcm26304436",
+  "problem": "B",
+  "used_ai": true,
+  "prepared_date": "2026-11-29",
+  "tools": [
+    {
+      "ref": 1,
+      "name": "Claude Code",
+      "version": "2.1.233",
+      "developer": "Anthropic",
+      "dates": "2026-11-26 to 2026-11-29",
+      "purpose": "题意梳理、代码草稿与调试、数据管线实现、图表排版、LaTeX 与英文润色、一致性检查"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "AI-1",
+      "date": "2026-11-26",
+      "stage": "题意解析与建模大纲",
+      "tool_ref": 1,
+      "purpose": "把赛题拆成 Q1/Q2/Q3 的输入、输出、约束与验证计划，形成 model_plan 草稿",
+      "prompt": "阅读 Problem B 原文（双模态火焰光谱/烟气时序），逐问列出输入、输出、决策变量、约束、交付物；给出候选模型、主模型与基线、验证与敏感性计划。",
+      "response": "生成逐问任务表和候选模型清单（Hampel+样条、分窗互相关、HGB+相似度集成），并指出 Attachment 1 烟气全零、65535 饱和、两套波长网格等数据事实。",
+      "adopted": "采用其任务分解结构与验证清单；采纳 Hampel/样条清洗、窗口化时延估计、梯度提升+组合模型的技术路线。",
+      "human_changes": "队员复核全部公式与假设；对时延定义、基线选择和模型组合方式重新取舍；所有参数与范围由队员核对后写入 model_plan.md。",
+      "paper_location": "Sections 1, 4-7",
+      "body_marker": true
+    },
+    {
+      "id": "AI-2",
+      "date": "2026-11-26",
+      "stage": "数据处理与 Q1 代码",
+      "tool_ref": 1,
+      "purpose": "起草 xlsb 解析、异常点检测、插值修复与三维曲面绘图的 Python 代码",
+      "prompt": "写可复现代码：读取 10 个 xlsb，识别 65535 饱和与孤立尖峰，Hampel+三次插值修复，SG 平滑，输出 10 个连续三维光谱面和统计指标。",
+      "response": "给出 io/清洗/绘图脚本草稿，包含饱和掩膜、时间与波长双域阈值、合成尖峰注入验证和留块重建验证。",
+      "adopted": "采纳数据读取、掩膜与插值流程；采纳合成验证与 R^2 指标。",
+      "human_changes": "队员检查阈值与误检率，调整 kappa 和窗口长度；确认负值截断；重跑代码并核对所有统计数字。",
+      "paper_location": "Section 5.1, Figures 1-2",
+      "body_marker": true
+    },
+    {
+      "id": "AI-3",
+      "date": "2026-11-26",
+      "stage": "Q2 连续信号与时延",
+      "tool_ref": 1,
+      "purpose": "实现累积氧单调化/平滑求导、烟气清洗、累积排放积分与分窗时延回归",
+      "prompt": "实现 PAVA+SG 求氧枪流量，Hampel+SG 清洗 CO2/CO，梯形积分求累积排放；用滑动窗口拟合 q_g(t)=eta(t)q(t-tau) 估计时延，并按流量分箱与固定效应回归检验高流量→小时延。",
+      "response": "给出时变增益窗口回归代码、分箱统计、按炉次 bootstrap 置信区间与敏感性扫描脚本。",
+      "adopted": "采纳时变增益模型与分窗估计；采纳固定效应回归和 bootstrap。",
+      "human_changes": "队员检查阶梯累积量造成的伪流量，调整 SG 窗口；剔除不合理窗口；核对时延量纲与积分单位。",
+      "paper_location": "Section 5.2, Figures 3-5",
+      "body_marker": true
+    },
+    {
+      "id": "AI-4",
+      "date": "2026-11-27",
+      "stage": "Q3 预测模型",
+      "tool_ref": 1,
+      "purpose": "实现光谱特征、留一炉次验证、梯度提升与相似度加权组合模型",
+      "prompt": "构造波段/PCA/时序特征；用 Q2 时延对齐；留一炉次训练 HGB、Ridge、均值曲线、相似度专家和分组模型；输出 R2/RMSE/MAE、累计排放误差和敏感性。",
+      "response": "给出特征与 LOHO 评估代码草稿；给出非线性 HGB 优于线性模型、组合模型优于单模型的结果。",
+      "adopted": "采纳特征构造、LOHO 划分和组合模型；采纳消融与噪声/时延敏感性。",
+      "human_changes": "队员复核训练/验证无标签泄漏；确认 PCA/标准化只在训练炉拟合；重跑并核对 R2/RMSE；对无法解释的炉次误差进行讨论。",
+      "paper_location": "Section 5.3, Figures 6-8",
+      "body_marker": true
+    },
+    {
+      "id": "AI-5",
+      "date": "2026-11-27",
+      "stage": "图表、LaTeX 与语言",
+      "tool_ref": 1,
+      "purpose": "统一图表风格、生成 LaTeX 表格/图注、润色英文并检查格式与数字一致性",
+      "prompt": "按 APMCM 2026 格式排版：摘要页第一页、目录第二页、每页页眉、附录源码；检查所有数字与 key_numbers.json 一致；润色英文。",
+      "response": "给出 LaTeX 分节草稿、图注、引用格式与自动检查结果。",
+      "adopted": "采纳排版结构、图注与语言修改建议；采纳自动检查流程。",
+      "human_changes": "队员重写摘要与关键段落，核对文献真实性，删除无法核验的引用，最终对全文负责。",
+      "paper_location": "Whole manuscript",
+      "body_marker": true
+    },
+    {
+      "id": "AI-6",
+      "date": "2026-11-29",
+      "stage": "结果复核与优化",
+      "tool_ref": 1,
+      "purpose": "复核参考材料与 B2 结果，修正 Q1 平滑伪影、稳定 Q1 验证、补充 Q2 响应起始时延并完善 Q3 报告",
+      "prompt": "审计 B2 论文、代码与结果，参考提供的 B 题资料和另一份论文，找出值得优化的地方并实现；重点检查 Q1 三维曲面伪影、Q2 时延可靠性和 Q3 融合/消融报告。",
+      "response": "定位到 Q1 多项式平滑负向过冲导致零值墙、单次留块随机性大；Q2 绝对窗口时延偏差大且缺少可解释的响应时延；Q3 只有逐炉均值、消融不完整。建议并实现 7×5 中值预滤波、20 次重复留块、f=5% 响应起始时延与幂律拟合、合并/分组指标以及合并模型消融；并指出只有一个高流量炉次时幂律指数不可识别。",
+      "adopted": "采纳上述改进；未采纳参考论文中 Attachment 5 采样间隔为 1.0 s 的说法，因为原始累积氧增量与 CO2/CO 量级表明该炉为真实高流量、0.5 s 采样的短炉次。",
+      "human_changes": "队员需复核中值滤波窗口、响应起始时延定义、20 次留块设置与新增数字，重跑代码并用自己的语言重写相关段落。",
+      "paper_location": "Sections 5.1-5.3, 6, 7",
+      "body_marker": true
+    }
+  ]
+}

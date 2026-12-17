@@ -1,0 +1,82 @@
+[
+  {
+    "name": "6B03205",
+    "n": 1479,
+    "wavelength_start": 340.5350036621094,
+    "wavelength_end": 1027.9630126953125,
+    "co2_max": 0.0,
+    "co_max": 0.0
+  },
+  {
+    "name": "6B03206",
+    "n": 1311,
+    "wavelength_start": 340.5350036621094,
+    "wavelength_end": 1027.9630126953125,
+    "co2_max": 24.39,
+    "co_max": 52.87
+  },
+  {
+    "name": "6B03270",
+    "n": 1413,
+    "wavelength_start": 340.5350036621094,
+    "wavelength_end": 1027.9630126953125,
+    "co2_max": 23.52,
+    "co_max": 63.79
+  },
+  {
+    "name": "6B03271",
+    "n": 1420,
+    "wavelength_start": 340.5350036621094,
+    "wavelength_end": 1027.9630126953125,
+    "co2_max": 24.55,
+    "co_max": 48.27
+  },
+  {
+    "name": "6C02057",
+    "n": 775,
+    "wavelength_start": 339.3900146484375,
+    "wavelength_end": 1023.302978515625,
+    "co2_max": 19.74,
+    "co_max": 43.78
+  },
+  {
+    "name": "6C02058",
+    "n": 1343,
+    "wavelength_start": 339.3900146484375,
+    "wavelength_end": 1023.302978515625,
+    "co2_max": 20.87,
+    "co_max": 49.83
+  },
+  {
+    "name": "6C02059",
+    "n": 1555,
+    "wavelength_start": 339.3900146484375,
+    "wavelength_end": 1023.302978515625,
+    "co2_max": 22.69,
+    "co_max": 47.15
+  },
+  {
+    "name": "6C02060",
+    "n": 1373,
+    "wavelength_start": 339.3900146484375,
+    "wavelength_end": 1023.302978515625,
+    "co2_max": 20.5,
+    "co_max": 48.68
+  },
+  {
+    "name": "6C02107",
+    "n": 1459,
+    "wavelength_start": 339.3900146484375,
+    "wavelength_end": 1023.302978515625,
+    "co2_max": 20.95,
+    "co_max": 50.94
+  },
+  {
+    "name": "6C02108",
+    "n": 1461,
+    "wavelength_start": 339.3900146484375,
+    "wavelength_end": 1023.302978515625,
+    "co2_max": 20.67,
+    "co_max": 47.05
+  }
+]

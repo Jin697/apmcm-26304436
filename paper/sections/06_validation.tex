@@ -1,0 +1,28 @@
+\section{Model Validation}
+\label{sec:validation}
+
+\subsection{Error metrics}
+For a target $y_i$ and prediction $\hat y_i$, we use
+\begin{equation}
+R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2},\quad
+\mathrm{RMSE}=\sqrt{\frac1n\sum_i(y_i-\hat y_i)^2},\quad
+\mathrm{MAE}=\frac1n\sum_i|y_i-\hat y_i|.
+\end{equation}
+All gas units are m$^3$/s; cumulative-emission errors are relative to the true integrated emission over the same window. We report the mean and standard deviation of the nine per-heat $R^2$ values, not only the pooled score.
+
+\subsection{Validation by problem}
+\textbf{Q1.} Three checks are performed. (i) The detector is run on a synthetic grid where the positions of 1000 injected spikes are known, giving precision 0.937 and recall 0.995 ($F_1=0.965$); because the thresholds are tuned on the same synthetic family, this is an optimistic value, and the 27-run scan in Section~\ref{sec:sensitivity} shows an $F_1$ range of 0.850--0.993. (ii) Spikes are injected into the real repaired spectra; the 100\%-amplitude recall is 0.987--1.000. (iii) Eight six-sample blocks are removed from each grid and reconstructed by cubic interpolation; the draw is repeated 20 times with fixed seeds. The cross-grid $R^2$ is 0.978--0.997 (median 0.993), and the stricter per-wavelength temporal $R^2$ is 0.928--0.993 (median 0.977). Cubic beats linear in every heat and every draw, with a median RMSE reduction of 42.9\% (range 34.9--51.5\%). The hold-out is evaluated on the cleaned grid and therefore measures interpolation fidelity to the cleaned surface, not raw sensor noise; the independent spike-injection recall is the check on outlier removal.
+
+\textbf{Q2.} The windowed estimator is validated by shifting a real gas signal by known delays of 5, 10, 20 and 30 s and rerunning the entire procedure. The per-shift bias ranges from $-24.5$ to $+37.0$ s and is biased toward 25--30 s, so the absolute windowed delay is not reliable. We therefore use it for the sign of the flow effect and for a $\pm20\%$ alignment, not as an absolute timing measurement. The onset delay has no analogous shift test because it is defined from the cumulative curves, but it is reproducible and its high-flow CO$_2$ value is 19.0--21.5 s across the fractions tested. The relation between cumulative oxygen and cumulative emissions is validated by the $R^2$ in Table~\ref{tab:q2rel}; all nine fits exceed 0.91, but the negative intercepts and end ratios show that the relation is not proportional. The high-flow CO$_2$ window bins are censored at zero, the CO bins are non-monotone, and the onset-law exponent has a wide heat-level bootstrap interval; all are reported explicitly.
+
+\textbf{Q3.} The primary validation is LOHO over nine heats. Every fold fits PCA, the descriptor scaler, $k$-means, the profiles, the delay parameters, the ridge and HGB on eight heats only; targets are evaluated from $t=60$ s onward, after the first-60-s heat descriptors are available. The combined model has positive $R^2$ on every heat, mean $R^2$ 0.674 (s.d. 0.160) for CO$_2$ and 0.849 (s.d. 0.101) for CO, and pooled $R^2$ 0.720 and 0.864. The integrated-emission MAPE over the evaluated window is 6.12\% (CO$_2$) and 10.08\% (CO). A random within-heat split would give higher scores, but it would leak near-duplicate adjacent spectra; we therefore do not use it.
+
+\subsection{Baseline and ablation evidence}
+Table~\ref{tab:q3models} compares the mean-profile prior, the linear ridge, the global HGB, the per-heat ensemble, the group model and the combined model on the same folds. The nonlinear HGB is not uniformly better than the mean profile for CO$_2$ (0.594 versus 0.643), which reflects the small number of heats and the difficulty of the high-flow heat. The combined model improves the CO$_2$ score to 0.674 and the CO score to 0.849, above both components. The per-heat ensemble alone is weaker (0.525 and 0.789), which is expected because a per-heat profile has limited coverage; the group model (0.575 and 0.761) is intermediate. B3 and B4 are alternative whole/group combinations; M itself combines two models trained on all available heats as a whole.
+
+Removing spectral features changes the HGB $R^2$ from 0.594 to 0.579 for CO$_2$ and from 0.838 to 0.817 for CO; in the combined model the CO$_2$ score falls from 0.674 to 0.656 and the CO score from 0.849 to 0.839. A spectra-only model reaches 0.087 for CO$_2$ and 0.377 for CO. The flame spectrum is informative but not sufficient on its own; oxygen supply remains the dominant driver, and the spectral complement is consistent across both targets.
+
+\subsection{Leakage and implementation checks}
+The code parses the raw attachments, caches arrays, and writes every reported number to a machine-readable result file. Key checks are: (i) all scalers, PCA loadings, profiles, clustering and delay parameters are fitted on training heats only; (ii) the held-out heat's gas labels do not enter its delay or its features; (iii) the heat-level descriptors are computed from the first 60 s and targets before 60 s are excluded; (iv) the profile progress uses a fixed nominal endpoint $V=3400$ m$^3$, not the test heat's final time; (v) the unlabeled heat is excluded from all supervised scores; (vi) the random seed is fixed at 20261126. The HGB uses a fixed number of iterations rather than a random within-training validation split. Re-running the pipeline from the cached raw arrays reproduces the reported numbers.
+
+\aiassist{AI assisted with the validation scripts and the first draft of this section; the team checked the leakage controls, the temporal-$R^2$ interpretation and the delay-bias caveat.}{1}
